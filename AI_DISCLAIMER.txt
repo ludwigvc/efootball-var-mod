@@ -1,0 +1,25 @@
+eFootball VAR Mod - Use of AI in this mod
+=========================================
+
+This mod was developed with the help of an AI assistant: Claude, by Anthropic.
+
+Who did what
+- The author, Luigi Leonardo Cascella (Gigilgrafico), had the idea, decided what the mod does and how
+  it looks, directed the work step by step, made the graphic design choices and tested every version
+  in the game, reporting what worked and what did not.
+- The AI wrote most of the code (the Lua modules, the ReShade add-on and the ReShade effect), studied
+  the game's code and data files to find where to intervene, generated the default graphics and the
+  templates with code following the author's direction, and checked each version with automated tests
+  in a simulator before it was tried in the game.
+- Goal Line Test (goal_line_test.lua) was written by alston2016. The VAR room wall panels and screens in
+  content\efootball_var\room\ are the author's own designs.
+
+What this means for you
+- Every feature described in HOW_IT_WORKS.md was tested in the game by the author, except those marked
+  "not yet confirmed in game" or "provisional".
+- Like any software, and code written with AI is no exception, the mod can contain mistakes.
+  Keep a backup of your files and report problems with the log (see BUG_REPORT.md).
+- No AI-generated images of real people are included in the mod.
+- No data is sent anywhere: the mod has no network access and works only on your PC.
+
+The author takes responsibility for the published mod and decides what goes into it.
