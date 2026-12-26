@@ -1,0 +1,89 @@
+eFootball VAR Mod - Licence, rights and distribution terms
+==========================================================
+
+Copyright (c) 2026 Luigi Leonardo Cascella (Gigilgrafico). All rights reserved, except for the
+permissions given below. Goal Line Test (modules\goal_line_test.lua): copyright alston2016, included
+as the goal-line technology part of this mod made together with him.
+
+"The mod" means everything in this package made for eFootball VAR Mod: the Lua modules, the ReShade
+add-on (var_overlay.addon64) and its source code, the ReShade effect (VarOverlay.fx), the default
+graphics, the templates, the settings and the documentation.
+
+
+1. FREE, ALWAYS
+   The mod is free. Nobody may ask for money, or for anything in exchange, to obtain it.
+   In particular it is NOT allowed to:
+   - sell the mod, or parts of it, alone or inside other packages;
+   - put it behind a paywall, a subscription, a membership tier (Patreon, Ko-fi, Buy Me a Coffee,
+     YouTube or Twitch memberships, Discord paid roles...) or an "early access";
+   - share it through ad-gated or pay-per-download links (link shorteners such as adf.ly, Linkvertise,
+     ouo.io, Shrinkme and similar, or download sites that pay the uploader);
+   - include it in paid patches, mod packs, compilations, installers or services;
+   - use it in any other way to make money, directly or indirectly.
+
+2. USE
+   You may download, install and use the mod for free, for personal and non-commercial use.
+   Showing the mod in videos, streams and screenshots is welcome; please credit the mod and link
+   the official download page.
+
+3. SHARING
+   - Please share the official download link instead of the files.
+   - Re-uploading the mod on other sites or mirrors needs the author's permission. When allowed, the
+     package must stay complete and unmodified, free, and with this LICENSE.txt, README.md and
+     AI_DISCLAIMER.txt included.
+   - Including the mod in free patches or packs needs the author's permission and must keep the
+     credits visible.
+
+4. CHANGES AND DERIVATIVE WORKS
+   - You may change the mod for your own personal use (for example your own graphics and VAR room
+     panels).
+   - If you publish a modified version, or use parts of the mod (code, graphics, templates,
+     techniques' implementation) in another mod, you must:
+       * credit "eFootball VAR Mod by Luigi Leonardo Cascella (Gigilgrafico)" with a link to the
+         official download page;
+       * keep your work free, under the same terms of points 1-3 (no paywall, no monetisation);
+       * say clearly that it is a modified version and not present it as the original or official one.
+   - Letting the author know is appreciated.
+
+5. THIRD-PARTY CONTENT AND TRADEMARKS
+   - Scenes & VAR and MatchCinematics belong to their author, MaiconCosta222, and are not included:
+     download them from their author. The mod never modifies their files; it only makes copies of the
+     parts it changes, on your PC, from your own copy.
+   - Goal Line Test v6.1 by alston2016 is included, unchanged, as the goal-line technology part of this
+     mod. It stays his work; the same free terms (points 1-4) apply to it inside this package.
+   - Offside VAR (Kris1982), OFFSIDE - The Human Whistle (alston2016) and handball.lua
+     (distinghamm_joulie) belong to their authors and are not included. The mod only works together with
+     them when you install them.
+   - Sider is by juce. ReShade and its add-on API are by crosire; the add-on API headers used to build
+     var_overlay.addon64 are under the BSD 3-Clause licence.
+   - Some files are modified data of the game (the General Settings page in content\efootball_var\menu
+     and the cutscene timing files in content\efootball_var\scenes). They are provided only so that the
+     mod can work with the copy of the game you own; their rights stay with their owners.
+   - eFootball, PES, SP Football Life and the names and logos of leagues, competitions, clubs and
+     organisations belong to their owners. The mod is not affiliated with or endorsed by Konami, the
+     SmokePatch team, any league, club or federation, FIFA or IFAB. Competition names are used as text
+     on the graphics; the VAR room wall panels (content\efootball_var\room\panel_1.png ... panel_4.png)
+     show the logos of their competitions. They are used only in this free, non-commercial fan mod; a
+     rights holder who wants them removed can contact the author.
+
+6. NO WARRANTY
+   The mod is provided "as is", without any warranty. Use it at your own risk and keep a backup of your
+   game folder, sider.ini and ReShade.ini. The author is not responsible for any damage or data loss.
+
+7. CREDITS
+   - Luigi Leonardo Cascella (Gigilgrafico): author, concept, design, graphics direction, testing.
+   - MaiconCosta222: Scenes & VAR (VAR room and cutscenes), MatchCinematics (referee at the monitor and
+     card scenes) and the FoulScenes technique on which the VAR cutscene of this mod is based.
+   - alston2016: Goal Line Test (included) and the goal-line technology part of the mod; partner in the
+     research on goal-line decisions; OFFSIDE - The Human Whistle.
+   - Kris1982: Offside VAR, whose wall model draws the offside line in the VAR replays.
+   - distinghamm_joulie (afiqjordan, offlinesmasher): handball.lua (supported, not included).
+   - Aoba: font_server (supported, not included).
+   - juce: Sider.
+   - crosire: ReShade and its add-on API.
+   - Rasmus Andersson: Inter typeface, used in the default graphics (SIL Open Font License).
+   - SmokePatch team: SP Football Life.
+   - The Evoweb community, and the users who asked for a VAR that also confirms the referee.
+   - Developed with Claude (Anthropic): see AI_DISCLAIMER.txt.
+
+For permissions and questions, contact the author on Evoweb or through luigicascella.it.

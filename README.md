@@ -1,91 +1,131 @@
-# eFootball VAR Mod
+# eFootball VAR Mod 1.1
 
-**VAR and goal-line technology for SP Football Life 2027** (Sider + ReShade).
-By **Gigilgrafico**, with **alston2016** for the goal-line technology part. Free, always.
+**VAR and goal-line technology for SP Football Life 2027** (Sider 7.3.3 – 7.4.1 + ReShade)
+Free mod · version 1.1 · December 2026
 
-### [⬇ Download the latest version](https://github.com/ludwigvc/efootball-var-mod/releases/latest)
+The VAR checks **offside goals, penalties, red cards, second yellow cards and goal-line decisions**,
+and it can also **confirm** the referee, as it often happens on TV. Every graphic is in the style of
+the competition you are playing, and with the optional cutscene mods you get the VAR room or the
+referee at the pitch-side monitor. The game's decision is changed for real: a disallowed goal leaves
+the score and the statistics, a missed penalty or card is given, play restarts the right way.
+
+| Document | What is in it |
+|---|---|
+| **README.md** (this file) | who made the mod, terms, compatible mods, credits |
+| **HOW_IT_WORKS.md** | what the mod does, every case in which the VAR steps in, every setting of the ini |
+| **INSTALL.md** | requirements, installation, uninstall |
+| **BUG_REPORT.md** | what to attach when you report a bug |
+| **CHANGELOG.txt** | what changed in each version |
+| **COMPETITIONS.txt** | every competition with its graphics and goal-line technology |
+| **LICENSE.txt**, **AI_DISCLAIMER.txt** | terms of use, use of AI |
 
 ---
 
-## What it does
+## A. Who made it
 
-The referee in SP Football Life never makes a mistake, so a VAR has nothing to review. This mod
-gives the referee realistic errors, with chances you choose, and lets the VAR correct them the way it
-works on TV. The game's decision is changed for real: a disallowed goal leaves the score and the
-statistics, a missed penalty or card is given, and play restarts the right way.
+- **Gigilgrafico** (Luigi Leonardo Cascella): the mod, its idea, design and graphics, tests in game.
+- **alston2016**: the **goal-line technology** part, with his **Goal Line Test** (included in the
+  package as `goal_line_test.lua`, his work, unchanged) and the research on goal-line decisions done
+  together.
 
-- **Offside goals:** the assistant keeps the flag down on tight offsides, and the VAR checks the goal
-  with a replay frozen on the pass and the offside line, then disallows it. Tight but onside goals are
-  checked and confirmed.
-- **Penalties:** a penalty the referee missed is given by the VAR; a penalty he gives can be confirmed
-  at the pitch-side monitor; a foul placed on the wrong side of the penalty-area line is corrected.
-- **Red cards and second yellow cards**, reviewed following the IFAB rules.
-- **Goal-line technology** in the competitions that use it in real life; elsewhere the VAR reviews
-  ghost goals and goals the referee did not see.
-- **VAR room or referee at the monitor**, with the optional cutscene mods: factual decisions in the
-  room, judgement calls at the monitor.
-- **TV graphics in the style of every competition**, drawn with the game's own font.
-- **On/Off in the game:** the VAR+GLT row in General Settings, Master League, Become a Legend, League
-  and Cup.
+---
 
-## Requirements
+## B. Work in progress: your feedback makes it better
 
-- SP Football Life 2027 (PC)
-- Sider 7.3.x with Lua and LuaJIT extensions enabled
-- ReShade 6.x with full add-on support
+This mod is **always in development**. It is made by one person and tested on one PC: it cannot cover
+every setup, every mode and every situation of a football match.
 
-Optional, not included: **Scenes & VAR** and **MatchCinematics** by MaiconCosta222 (VAR room and
-referee at the monitor), **Offside VAR** by Kris1982 (offside line in the replays), **handball.lua**
-by distinghamm_joulie (handball penalties).
+- Some features are **not yet confirmed in game**: HOW_IT_WORKS.md and CHANGELOG.txt mark them
+  clearly. They are included and checked with automated tests, but nobody has seen them in a match yet.
+- Settings, defaults and behaviour can change from one version to the next.
+- **Please tell me what you see.** A bug, a decision that does not look right, a case the VAR should
+  review, how often the referee should be wrong, an idea: every piece of feedback helps.
+  For bugs, BUG_REPORT.md says which files to attach so that I can find the cause.
+- Post in the mod's thread on **Evoweb**, or contact me on Evoweb or through luigicascella.it.
 
-## Install in short
+---
 
-1. Download the zip from [Releases](https://github.com/ludwigvc/efootball-var-mod/releases/latest)
-   and copy its contents into the game folder (the one with `FL_2027.exe`), merging the folders.
-2. Add the module lines to `SiderAddons\sider.ini`.
-3. Add the `reshade-var` folders to the ReShade search paths.
-4. Start the game and check that **VAR Overlay** is listed in the ReShade **Add-ons** tab.
+## C. Free, always: no paywall
 
-Every step, with the exact lines: [INSTALL.md](https://github.com/ludwigvc/efootball-var-mod/blob/main/INSTALL.md).
+eFootball VAR Mod is **free and will stay free**.
 
-## Documentation
+**It is not allowed to put it behind a paywall** of any kind: no selling, no Patreon / Ko-fi /
+membership tiers, no "early access", no paid Discord roles, no ad-gated or pay-per-download links,
+no paid patches or packs that include it. If you paid for this mod, you were scammed: please tell me.
 
-| File | What is in it |
-|---|---|
-| [README.md](https://github.com/ludwigvc/efootball-var-mod/blob/main/README.md) | authors, terms, mods it was tested with, credits |
-| [HOW_IT_WORKS.md](https://github.com/ludwigvc/efootball-var-mod/blob/main/HOW_IT_WORKS.md) | every case in which the VAR steps in, every setting |
-| [INSTALL.md](https://github.com/ludwigvc/efootball-var-mod/blob/main/INSTALL.md) | requirements, installation, uninstall |
-| [BUG_REPORT.md](https://github.com/ludwigvc/efootball-var-mod/blob/main/BUG_REPORT.md) | what to attach when something goes wrong |
-| [CHANGELOG.txt](https://github.com/ludwigvc/efootball-var-mod/blob/main/CHANGELOG.txt) | what is in each version |
-| [COMPETITIONS.txt](https://github.com/ludwigvc/efootball-var-mod/blob/main/COMPETITIONS.txt) | every competition with its graphics and goal-line technology |
+Share the official download link. Full terms in **LICENSE.txt**.
 
-## Feedback and bug reports
+---
 
-The mod is always in development, and some features are not yet confirmed in game (the docs mark
-them). Feedback, ideas and bug reports are welcome: post in the mod's thread on **Evoweb** or open an
-[issue](https://github.com/ludwigvc/efootball-var-mod/issues), with the files listed in
-[BUG_REPORT.md](https://github.com/ludwigvc/efootball-var-mod/blob/main/BUG_REPORT.md).
+## D. Mods it was tested with
 
-## Free, no paywall
+"Tested" means: installed and running together with the VAR mod during the author's test matches,
+with no conflict seen. It is not a guarantee for every version of every mod.
 
-eFootball VAR Mod is free and must stay free: it may not be sold, put behind a paywall, membership or
-early access, or shared through ad-gated links. Share the link to this page. Full terms:
-[LICENSE.txt](https://github.com/ludwigvc/efootball-var-mod/blob/main/LICENSE.txt).
+### Mods the VAR works with directly
 
-## Credits
+| Mod | Author | What it gives to the VAR | Status |
+|---|---|---|---|
+| **Goal Line Test** v6.1 | alston2016 | the referee's goal-line errors (ghost goals) for the VAR to review; set by the mod at every match | included, tested |
+| **Scenes & VAR** | MaiconCosta222 | the VAR room cutscene | optional, tested |
+| **MatchCinematics** | MaiconCosta222 | the referee at the pitch-side monitor, card scenes | optional, tested |
+| **Offside VAR** | Kris1982 | the offside line in the VAR replay, the wall on the goal line | optional, tested |
+| **handball.lua** 0.21-R23 | distinghamm_joulie | handball penalties for the VAR to review | optional, supported, **not yet tested in game** |
+| **font_server** | Aoba | the font of the competition in the VAR graphics | tested |
+| **CustomExhibitionMatch** | — | the competition you choose decides the VAR graphics | tested |
+| **FL xG** | Gigilgrafico | same graphic themes as the VAR graphics | tested |
 
-**Gigilgrafico** (Luigi Leonardo Cascella): author, design, graphics, testing ·
-**alston2016**: Goal Line Test and the goal-line technology part ·
-**MaiconCosta222**: Scenes & VAR, MatchCinematics ·
-**Kris1982**: Offside VAR ·
-**distinghamm_joulie**: handball.lua ·
-**Aoba**: font_server ·
-**juce**: Sider ·
-**crosire**: ReShade ·
-**SmokePatch team**: SP Football Life ·
-the **Evoweb** community.
+### Other mods loaded together during the tests
 
-Developed with AI assistance (Claude by Anthropic) and tested in game by the author: see
-[AI_DISCLAIMER.txt](https://github.com/ludwigvc/efootball-var-mod/blob/main/AI_DISCLAIMER.txt).
-Not affiliated with or endorsed by Konami, the SmokePatch team, any league, club, federation, FIFA or
-IFAB.
+- **Sider modules**: RealAddedTime, KickoffToss, TouchSync, teammate_sprint, shot_error_realism,
+  gk_humanizer, FoulLogger 3.11.1 (see the note below), A Not-So-Fair Referee 1.0, goalnets, nets,
+  BroadCastCam, StadiumCam, camera, turf-evolution, TurfLoader, Shape-turf-loader,
+  PostProcessingEditor, MenuServer, SorterMenu, PRDX Body Style Evolved 1.2.0 with PRDX Referee Body
+  and Referee Faces (prdx_evolved, prdx_dynamic_tape, prdx_hookfix), kitglobal, kits, SleeveBadge,
+  shirt_realism, anthem_jacket, Real_Coach, coreografie, Entrance and Entrance_fix, HalfCinematics,
+  stadiums, Scoreboard-Server, referee, audio, omb, movieintro, weather, matchset, SPcolor,
+  SPclassics, CommonLib, nesalib, Anti-Cheat, Overlay Hub, Substitution Ticks, FL Monitor.
+- **Tested with an earlier test build**: MatchFocus 2.1.11 (its card camera and the VAR's free camera hook
+  the game one after the other).
+- **livecpk packs**: TelecronacaPardo, Adboard FL26, F4L-SPFP-COP V6, Real Coach, GP JP Animation Mod,
+  UltraGraphicsConfig, menu pack, goal nets.
+- **ReShade add-ons**: FLGraphics, FL Monitor Overlay, FL xG, GrassDistance, KitFabric, Offside banner
+  (Kris1982), SubTicks, Shader Toggler.
+- **Other**: ShieldTackleMod, SkillMod.
+
+### Notes
+
+- **OFFSIDE – The Human Whistle** (alston2016) changes the same offside code of the game as this mod:
+  **do not use them together** in this version.
+- **FoulLogger 3.11.1**: once, right after a VAR replay, the game crashed inside FoulLogger's own code
+  (it read a player that the game had already removed from memory). If you get crashes after VAR
+  replays with FoulLogger installed, try without it and tell its author.
+- Other mods that change the offside, the goal or the scene lists of the game may conflict. When the
+  VAR mod finds a part of the game already changed by another mod, it leaves that part alone and writes
+  it in its log.
+
+---
+
+## E. Credits
+
+- **Gigilgrafico** (Luigi Leonardo Cascella): author, concept, design, graphics, testing.
+- **alston2016**: Goal Line Test and the goal-line technology part of the mod; partner in the research
+  on goal-line decisions; OFFSIDE – The Human Whistle.
+- **MaiconCosta222**: Scenes & VAR (VAR room and cutscenes), MatchCinematics (referee at the monitor,
+  card scenes) and the FoulScenes technique of changing the game's scene lists, on which the VAR
+  cutscene of this mod is based.
+- **Kris1982**: Offside VAR, whose wall model draws the offside line in the VAR replays; the free
+  camera uses the same controls as his.
+- **distinghamm_joulie** (afiqjordan, offlinesmasher): handball.lua (supported, not included).
+- **Aoba**: font_server (supported, not included).
+- **juce**: Sider.
+- **crosire**: ReShade and its add-on API (BSD 3-Clause licence).
+- **Rasmus Andersson**: the Inter typeface of the PNG graphics (SIL Open Font License).
+- **SmokePatch team**: SP Football Life.
+- The **Evoweb** community, and the users who asked for a VAR that also confirms the referee.
+- Developed with **Claude** (Anthropic): see AI_DISCLAIMER.txt.
+
+---
+
+This mod is not affiliated with or endorsed by Konami, the SmokePatch team, any league, club,
+federation, FIFA or IFAB. Names and logos of competitions belong to their owners.

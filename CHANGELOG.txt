@@ -1,0 +1,103 @@
+eFootball VAR Mod - Changelog
+=============================
+
+1.1 (26 December 2026, build 1.1z19)
+- Sider 7.4.x: the mod now works with Sider 7.4.1 too. Before, with Sider 7.4.x the VAR could not read
+  the score and never reviewed goals (log: "PUNTEGGIO: NO (versione di Sider diversa)"). The mod now
+  finds what it needs in any Sider version built from the same code (checked on Sider 7.3.3 and 7.4.1;
+  in game with 7.3.3). The log says which Sider version is running.
+- Friendlies: the league of the two teams is now found from CommonLib's team lists with the mod's own
+  table of league ids, no longer from CommonLib's table of competitions. The log shows, at every
+  match, the league found and CommonLib's own answer. Report from a user: a friendly between two
+  Premier League teams showed the Serie A graphics. On the author's setup the same kind of friendly
+  gets the Premier League graphics (Arsenal - Aston Villa, in game with 1.1), so if it happens again
+  please send efootball_var.log (BUG_REPORT.md). A competition chosen with CustomExhibitionMatch still
+  decides the graphics of a friendly, as in 1.0 Stable.
+- Goal Line Test not loaded: a warning in English at the top of the mod's page in the Sider overlay and
+  in the log, with the line to add to sider.ini. goal_line_test.lua is included, as in 1.0 Stable.
+- Only efootball_var.lua changed (and the documents): see INSTALL.md, "Updating from 1.0 Stable".
+
+1.0 Stable (26 December 2026) - first public release (build 1.1z18)
+Items marked (not yet confirmed in game) are included and checked with automated tests, but the author
+has not seen them in a match yet. HOW_IT_WORKS.md explains every case.
+
+Authors
+- Gigilgrafico (Luigi Leonardo Cascella). The goal-line technology part is made together with
+  alston2016: his Goal Line Test v6.1 is included (goal_line_test.lua, unchanged).
+
+On/Off
+- VAR+GLT row: switches the VAR, the goal-line replay and the referee's goal-line errors of Goal Line
+  Test together (Off = the normal game). In General Settings before a match, in Master League (new
+  career and during the season), Become a Legend (new career), League (new league and during the
+  season) and Cup (new cup). In-season pages of Become a Legend and Cup: not yet confirmed in game.
+
+Offside goals
+- Delayed flag on tight offsides (offside_delay, offside_delay_margin_cm). If the attack ends in a goal,
+  the VAR checks it: VAR room, replay frozen on the pass with the offside line, protests, NO GOAL. The
+  goal is disallowed for real and play restarts with a free kick from the offside spot.
+- Counter-attack while the flag is down: play goes on (not yet confirmed in game).
+- Tight but regular goals (offside_check_cm, 40 cm): POSSIBLE OFFSIDE, VAR room, replay frozen on the
+  pass with the line, GOAL, kick-off.
+
+Fouls before a goal
+- Light attacking fouls near the goal sometimes let go (light_fouls_let_go). A goal right after one
+  stands by default (light_foul_goal_review = 0, IFAB) (not yet confirmed in game); with 1 the VAR
+  disallows it and gives the free kick.
+
+Goal line
+- Goal-line technology per competition (glt_competitions): where the real competition has it, the
+  referee's watch decides (no ghost goals, no VAR on the goal line); elsewhere the VAR checks.
+- Ghost goals: Goal Line Test makes the referee give a goal with the ball up to goal_line_errors_cm (10)
+  short of the line; the VAR disallows it if the whole ball does not cross right after: VAR room,
+  top-down replay with NO GOAL, goal kick.
+- Goal not seen (goal_line_missed_cm): a ball over the line by a few cm that comes back out; the watch
+  (with goal-line technology) or the VAR (without) gives the goal.
+- Close goals (goal_line_close_cm): goal-line technology replay frozen on the line, clean 3D graphic of
+  the goal with the real match ball, GOAL-LINE: GOAL. No VAR.
+- Saves on the line (goal_line_save_cm, competitions with goal-line technology): GOAL-LINE: NO GOAL in
+  the game's next replay of the chance (confirmed in game in test mode only).
+- Goal Line Test goes back to the game's own judgement during penalty kicks.
+
+Penalties
+- Rule: fouls worth a yellow or a red card in the penalty area are always given at once; plain fouls can
+  be missed by the referee (penalty_missed_pct, 30) and given by the VAR: POSSIBLE PENALTY, monitor,
+  PENALTY with the card the game gives. A goal of the fouled team in the meantime stands. Light
+  contacts are the referee's call.
+- Penalties given by the referee confirmed at the monitor (penalty_confirm_pct, 30): ON-FIELD REVIEW -
+  PENALTY, PENALTY.
+- Foul near the penalty-area line (penalty_line_error_pct, 30): the referee gets the place wrong, the
+  VAR gives the penalty or takes it back (NO PENALTY, free kick) (not yet confirmed in game).
+- With handball.lua (distinghamm_joulie): missed handball penalties reviewed the same way
+  (handball_missed_pct) (not yet confirmed in game).
+
+Red cards and second yellow cards (card_review, IFAB rules)
+- Red card for denying an obvious goal-scoring opportunity given by the VAR; clearly wrong second yellow
+  card cancelled.
+- Red card taken back, borderline red cards and second yellows confirmed at the monitor
+  (card_confirm_pct, 50) (not yet confirmed in game).
+- var_gives_second_yellow: the VAR also gives a missed second yellow (outside the IFAB rules, off).
+
+Scenes
+- With Scenes & VAR: the VAR room with the referee and two match officials, screens with frames of the
+  action, wall panel and screens per competition.
+- With MatchCinematics: the referee at the pitch-side monitor. IFAB rule (var_monitor_ifab = 1):
+  judgement calls at the monitor, factual decisions (offside, goal line, place of a foul) in the VAR
+  room.
+- Free camera with L3+R3 in the first shot of the VAR replay.
+
+Graphics
+- Every VAR graphic in the style of the competition (the FL xG themes) with the game's menu font,
+  including the reason of a disallowed goal (the reason words are not yet confirmed in game).
+- Every word can be changed in overlay\goal_line.ini, section [text]; colours and names per competition
+  in the same file.
+- PNG graphics in the same style for every competition and case (used before the font is ready and
+  with var_theme_graphics = 0).
+
+Disallowed goals
+- Removed from the score, the match events and the goal statistics; "(Disallowed)" in Match Events and
+  in the scorers banner; in red on the STATISTICS screen; not counted in Player Results (League, Master
+  League; confirmed in game in League); their highlight clip shown as a shot with DECISION NO GOAL.
+
+Compatibility
+- Tested together with many other mods: list in README.md, section D.
+- The mod's functions run without LuaJIT's compiler (this avoids a crash of LuaJIT inside Sider).

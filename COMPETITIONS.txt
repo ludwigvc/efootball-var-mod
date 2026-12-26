@@ -1,0 +1,256 @@
+eFootball VAR Mod 1.1 - Competitions, VAR graphics and goal-line technology
+==================================================================================
+
+Which VAR graphics (overlay) and which VAR room files (wall panel, screens) each competition of
+SP Football Life 2027 uses, and which competitions have goal-line technology (GLT). This is a reference
+list: the mod reads SiderAddons\content\efootball_var\overlay\competitions.txt (graphics) and
+glt_competitions in SiderAddons\modules\efootball_var.ini (GLT). If you change them, this list is not
+updated.
+
+FILES OF GRAPHICS SET N
+  Theme background           reshade-var\Textures\var_goal_line_N.png  (all the graphics are drawn on it
+                             with the competition name and colours of overlay\goal_line.ini, section [N])
+  PNG CHECKING GOAL          reshade-var\Textures\var_check_N.png      (fallback, see README_VAR_graphics.txt)
+  PNG NO GOAL                reshade-var\Textures\var_decision_N.png   (fallback)
+  VAR room wall panel        SiderAddons\content\efootball_var\room\panel_N.png
+  VAR room screens           SiderAddons\content\efootball_var\room\screens_N\screen_1.png ... screen_7.png
+  (reshade-var is next to FL_2027.exe. The VAR room needs Scenes & VAR by MaiconCosta222.)
+
+RULES
+  - A missing file uses the one of set 0: var_goal_line_0.png, var_check_0.png / var_decision_0.png,
+    panel_0.png, screens_0\. With no panel or screen PNG at all, the room of Scenes & VAR stays as it is.
+  - Included in the package: graphics 0-79; VAR room wall panels 1-4 (Serie A, Premier League, LaLiga,
+    Bundesliga) and the screens of set 0 (used by every competition without its own). Make your own
+    with the templates and instructions in SiderAddons\content\efootball_var\room\template\.
+  - Phases: a tournament id of 1024 or more uses the set of (id modulo 1024), so the phases of a
+    competition share its graphics (1026, 2050 ... 8194 = phases of 2, UEFA Champions League).
+  - Exhibition matches (tournament id 65535): the common league of the two teams, when CommonLib finds it.
+  - New sets: 80 and up are free. Add var_goal_line_80.png (and var_check_80.png + var_decision_80.png,
+    a [80] section in goal_line.ini, panel_80.png / screens_80\ if you want), then set the competition's
+    line in competitions.txt to 80.
+  - GLT (goal-line technology, column in section 2): yes = the referee's watch decides at once (no ghost
+    goals, no VAR on the goal line, saves on the line get GOAL-LINE: NO GOAL); no = the referee can give
+    a goal with the ball on the line and the VAR checks it. Same rules for phases (id modulo 1024) and
+    friendlies (common league). Default list in glt_competitions.
+  - Tournament ids: SP Football Life documentation, https://www.pessmokepatch.com/2022/07/fl23teams.html
+    The log shows the id of each match: line "GRAFICA VAR: competizione <id> ... -> grafica N".
+
+
+1. BY GRAPHICS SET
+------------------
+
+N   COMPETITION                  TOURNAMENT IDS            OVERLAY (reshade-var\Textures)            VAR ROOM (...\efootball_var\room)
+--- ---------------------------  ------------------------  ----------------------------------------  ----------------------------
+0   GENERIC (not listed)         all others, e.g. 56, 57   var_check_0.png  var_decision_0.png       panel_0.png  screens_0\
+1   SERIE A                      18                        var_check_1.png  var_decision_1.png       panel_1.png  screens_1\
+2   PREMIER LEAGUE               17                        var_check_2.png  var_decision_2.png       panel_2.png  screens_2\
+3   LALIGA                       19                        var_check_3.png  var_decision_3.png       panel_3.png  screens_3\
+4   BUNDESLIGA                   50                        var_check_4.png  var_decision_4.png       panel_4.png  screens_4\
+5   LIGUE 1                      20                        var_check_5.png  var_decision_5.png       panel_5.png  screens_5\
+6   UEFA CHAMPIONS LEAGUE        2-4 + phases              var_check_6.png  var_decision_6.png       panel_6.png  screens_6\
+7   UEFA EUROPA LEAGUE           5, 6 + phases             var_check_7.png  var_decision_7.png       panel_7.png  screens_7\
+8   FIFA CLUB WORLD CUP          1                         var_check_8.png  var_decision_8.png       panel_8.png  screens_8\
+9   UEFA SUPER CUP               7                         var_check_9.png  var_decision_9.png       panel_9.png  screens_9\
+10  COPA LIBERTADORES            8-10 + phases             var_check_10.png  var_decision_10.png     panel_10.png  screens_10\
+11  EREDIVISIE                   21                        var_check_11.png  var_decision_11.png     panel_11.png  screens_11\
+12  LIGA PORTUGAL                22                        var_check_12.png  var_decision_12.png     panel_12.png  screens_12\
+13  FA CUP                       23                        var_check_13.png  var_decision_13.png     panel_13.png  screens_13\
+14  COPPA ITALIA                 24                        var_check_14.png  var_decision_14.png     panel_14.png  screens_14\
+15  COPA DEL REY                 25                        var_check_15.png  var_decision_15.png     panel_15.png  screens_15\
+16  COUPE DE LA LIGUE            26                        var_check_16.png  var_decision_16.png     panel_16.png  screens_16\
+17  KNVB BEKER                   27                        var_check_17.png  var_decision_17.png     panel_17.png  screens_17\
+18  TAÇA DE PORTUGAL             28                        var_check_18.png  var_decision_18.png     panel_18.png  screens_18\
+19  BRASILEIRÃO SÉRIE A          29                        var_check_19.png  var_decision_19.png     panel_19.png  screens_19\
+20  LIGA PROFESIONAL ARGENTINA   30                        var_check_20.png  var_decision_20.png     panel_20.png  screens_20\
+21  COPA DO BRASIL               31                        var_check_21.png  var_decision_21.png     panel_21.png  screens_21\
+22  FIFA WORLD CUP               34, 35 + phases           var_check_22.png  var_decision_22.png     panel_22.png  screens_22\
+23  EUROPEAN QUALIFIERS          36 + phases               var_check_23.png  var_decision_23.png     panel_23.png  screens_23\
+24  CONCACAF QUALIFIERS          37 + phases               var_check_24.png  var_decision_24.png     panel_24.png  screens_24\
+25  CONMEBOL QUALIFIERS          38 + phases               var_check_25.png  var_decision_25.png     panel_25.png  screens_25\
+26  AFC QUALIFIERS               39 + phases               var_check_26.png  var_decision_26.png     panel_26.png  screens_26\
+27  CAF QUALIFIERS               40 + phases               var_check_27.png  var_decision_27.png     panel_27.png  screens_27\
+28  UEFA EURO                    41, 42 + phases           var_check_28.png  var_decision_28.png     panel_28.png  screens_28\
+29  COPA AMÉRICA                 43, 104 + phases          var_check_29.png  var_decision_29.png     panel_29.png  screens_29\
+30  AFC ASIAN CUP                44, 45 + phases           var_check_30.png  var_decision_30.png     panel_30.png  screens_30\
+31  AFRICA CUP OF NATIONS        46                        var_check_31.png  var_decision_31.png     panel_31.png  screens_31\
+32  MLS                          51                        var_check_32.png  var_decision_32.png     panel_32.png  screens_32\
+33  J1 LEAGUE                    52                        var_check_33.png  var_decision_33.png     panel_33.png  screens_33\
+34  DFB-POKAL                    53                        var_check_34.png  var_decision_34.png     panel_34.png  screens_34\
+35  U.S. OPEN CUP                54                        var_check_35.png  var_decision_35.png     panel_35.png  screens_35\
+36  EMPEROR'S CUP                55                        var_check_36.png  var_decision_36.png     panel_36.png  screens_36\
+37  COPA ARGENTINA               59                        var_check_37.png  var_decision_37.png     panel_37.png  screens_37\
+38  PRIMERA DIVISIÓN DE CHILE    67                        var_check_38.png  var_decision_38.png     panel_38.png  screens_38\
+39  COPA CHILE                   68                        var_check_39.png  var_decision_39.png     panel_39.png  screens_39\
+40  EFL CHAMPIONSHIP             79, 83                    var_check_40.png  var_decision_40.png     panel_40.png  screens_40\
+41  LALIGA 2                     80, 84                    var_check_41.png  var_decision_41.png     panel_41.png  screens_41\
+42  LIGUE 2                      81                        var_check_42.png  var_decision_42.png     panel_42.png  screens_42\
+43  SERIE B                      82, 85                    var_check_43.png  var_decision_43.png     panel_43.png  screens_43\
+44  FA COMMUNITY SHIELD          86                        var_check_44.png  var_decision_44.png     panel_44.png  screens_44\
+45  SUPERCOPA DE ESPAÑA          87                        var_check_45.png  var_decision_45.png     panel_45.png  screens_45\
+46  TROPHÉE DES CHAMPIONS        88                        var_check_46.png  var_decision_46.png     panel_46.png  screens_46\
+47  SUPERCOPPA ITALIANA          89                        var_check_47.png  var_decision_47.png     panel_47.png  screens_47\
+48  JOHAN CRUIJFF SCHAAL         90                        var_check_48.png  var_decision_48.png     panel_48.png  screens_48\
+49  SUPERTAÇA                    91                        var_check_49.png  var_decision_49.png     panel_49.png  screens_49\
+50  SUPERCOPA ARGENTINA          92                        var_check_50.png  var_decision_50.png     panel_50.png  screens_50\
+51  DFL-SUPERCUP                 95                        var_check_51.png  var_decision_51.png     panel_51.png  screens_51\
+52  JAPANESE SUPER CUP           97                        var_check_52.png  var_decision_52.png     panel_52.png  screens_52\
+53  INTERNATIONAL CHAMPIONS CUP  105-107                   var_check_53.png  var_decision_53.png     panel_53.png  screens_53\
+54  BELGIAN PRO LEAGUE           115, 155-159              var_check_54.png  var_decision_54.png     panel_54.png  screens_54\
+55  RUSSIAN PREMIER LEAGUE       116                       var_check_55.png  var_decision_55.png     panel_55.png  screens_55\
+56  SUPER LEAGUE GREECE          117                       var_check_56.png  var_decision_56.png     panel_56.png  screens_56\
+57  SÜPER LIG                    118                       var_check_57.png  var_decision_57.png     panel_57.png  screens_57\
+58  PRIMERA A COLOMBIA           119, 160, 161, 168, 169   var_check_58.png  var_decision_58.png     panel_58.png  screens_58\
+59  CHINESE SUPER LEAGUE         120                       var_check_59.png  var_decision_59.png     panel_59.png  screens_59\
+60  BELGIAN CUP                  122                       var_check_60.png  var_decision_60.png     panel_60.png  screens_60\
+61  RUSSIAN CUP                  123                       var_check_61.png  var_decision_61.png     panel_61.png  screens_61\
+62  GREEK CUP                    124                       var_check_62.png  var_decision_62.png     panel_62.png  screens_62\
+63  TURKISH CUP                  125                       var_check_63.png  var_decision_63.png     panel_63.png  screens_63\
+64  COPA COLOMBIA                126                       var_check_64.png  var_decision_64.png     panel_64.png  screens_64\
+65  CHINESE FA CUP               127                       var_check_65.png  var_decision_65.png     panel_65.png  screens_65\
+66  BELGIAN SUPER CUP            128                       var_check_66.png  var_decision_66.png     panel_66.png  screens_66\
+67  RUSSIAN SUPER CUP            129                       var_check_67.png  var_decision_67.png     panel_67.png  screens_67\
+68  TURKISH SUPER CUP            130                       var_check_68.png  var_decision_68.png     panel_68.png  screens_68\
+69  COLOMBIAN SUPER CUP          131                       var_check_69.png  var_decision_69.png     panel_69.png  screens_69\
+70  CHINESE SUPER CUP            132                       var_check_70.png  var_decision_70.png     panel_70.png  screens_70\
+71  SCOTTISH PREMIERSHIP         133-136                   var_check_71.png  var_decision_71.png     panel_71.png  screens_71\
+72  SCOTTISH CUP                 137                       var_check_72.png  var_decision_72.png     panel_72.png  screens_72\
+73  DANISH SUPERLIGA             141, 147-151              var_check_73.png  var_decision_73.png     panel_73.png  screens_73\
+74  DANISH CUP                   142                       var_check_74.png  var_decision_74.png     panel_74.png  screens_74\
+75  SAUDI PRO LEAGUE             162                       var_check_75.png  var_decision_75.png     panel_75.png  screens_75\
+76  BRASILEIRÃO SÉRIE B          163                       var_check_76.png  var_decision_76.png     panel_76.png  screens_76\
+77  KING'S CUP                   164                       var_check_77.png  var_decision_77.png     panel_77.png  screens_77\
+78  SAUDI SUPER CUP              165                       var_check_78.png  var_decision_78.png     panel_78.png  screens_78\
+79  AFC CHAMPIONS LEAGUE         15, 16 + phases           var_check_79.png  var_decision_79.png     panel_79.png  screens_79\
+
+Set 0 is also used by: friendlies, training, testimonials, custom cups and leagues, World Selection
+Challenge and the phases without a competition name (ids 47, 48, 56-58, 99, 103, 108, 166, 167).
+
+
+2. BY TOURNAMENT ID (ids below 1024; for 1024 and up use id modulo 1024)
+------------------------------------------------------------------------
+
+ID    SET  GLT  COMPETITION                  NAME IN THE SPFL DOCUMENTATION
+----  ---  ---  ---------------------------  ----------------------------------------
+1     8    yes  FIFA CLUB WORLD CUP          Club International Cup
+2     6    yes  UEFA CHAMPIONS LEAGUE        European Club Championship
+3     6    yes  UEFA CHAMPIONS LEAGUE        European Club Championship
+4     6    yes  UEFA CHAMPIONS LEAGUE        European Club Championship
+5     7    yes  UEFA EUROPA LEAGUE           European Masters Cup
+6     7    yes  UEFA EUROPA LEAGUE           European Masters Cup
+7     9    yes  UEFA SUPER CUP               European Super Cup
+8     10   no   COPA LIBERTADORES            South American Championship
+9     10   no   COPA LIBERTADORES            South American Championship
+10    10   no   COPA LIBERTADORES            South American Championship
+15    79   no   AFC CHAMPIONS LEAGUE         AFC Champions League
+16    79   no   AFC CHAMPIONS LEAGUE         AFC Champions League
+17    2    yes  PREMIER LEAGUE               English League
+18    1    yes  SERIE A                      Serie A TIM
+19    3    no   LALIGA                       Spanish League
+20    5    yes  LIGUE 1                      Ligue 1 Conforama
+21    11   no   EREDIVISIE                   Eredivisie
+22    12   no   LIGA PORTUGAL                Liga NOS
+23    13   yes  FA CUP                       England Cup
+24    14   yes  COPPA ITALIA                 Coppa Italia
+25    15   no   COPA DEL REY                 Spanish Cup
+26    16   no   COUPE DE LA LIGUE            Coupe de la Ligue BKT
+27    17   no   KNVB BEKER                   Netherlands Cup
+28    18   no   TAÇA DE PORTUGAL             Portugal Cup
+29    19   no   BRASILEIRÃO SÉRIE A          Campeonato Brasileiro Série A
+30    20   no   LIGA PROFESIONAL ARGENTINA   Superliga Argentina
+31    21   no   COPA DO BRASIL               Brazilian Cup
+34    22   yes  FIFA WORLD CUP               International Cup
+35    22   yes  FIFA WORLD CUP               International Cup
+36    23   no   EUROPEAN QUALIFIERS          European Qualifiers
+37    24   no   CONCACAF QUALIFIERS          North and Central American Qualifiers
+38    25   no   CONMEBOL QUALIFIERS          South American Qualifiers
+39    26   no   AFC QUALIFIERS               Asia and Oceania Regional Qualifiers
+40    27   no   CAF QUALIFIERS               African Regional Qualifiers
+41    28   yes  UEFA EURO                    European Cup
+42    28   yes  UEFA EURO                    European Cup
+43    29   yes  COPA AMÉRICA                 American Cup
+44    30   no   AFC ASIAN CUP                Asia-Oceanian Cup
+45    30   no   AFC ASIAN CUP                Asia-Oceanian Cup
+46    31   no   AFRICA CUP OF NATIONS        African Cup
+47    0    no   GENERIC                      Custom Cup
+48    0    no   GENERIC                      Custom Cup
+50    4    yes  BUNDESLIGA                   Germany League
+51    32   no   MLS                          MLS League
+52    33   no   J1 LEAGUE                    Japan League
+53    34   no   DFB-POKAL                    Germany Cup
+54    35   no   U.S. OPEN CUP                USA Cup
+55    36   no   EMPEROR'S CUP                Japan Cup
+56    0    no   GENERIC                      International Friendly Match
+57    0    no   GENERIC                      Training Match
+58    0    no   GENERIC                      Testimonial
+59    37   no   COPA ARGENTINA               Argentinean Cup
+67    38   no   PRIMERA DIVISIÓN DE CHILE    Campeonato AFP Planvital
+68    39   no   COPA CHILE                   Chilean Cup
+79    40   yes  EFL CHAMPIONSHIP             English 2nd Division
+80    41   no   LALIGA 2                     Spanish 2nd Division
+81    42   no   LIGUE 2                      Domino's Ligue 2
+82    43   no   SERIE B                      Italian 2nd Division
+83    40   yes  EFL CHAMPIONSHIP             English Promotion Play-off
+84    41   no   LALIGA 2                     Spanish 2nd Division Playoffs
+85    43   no   SERIE B                      Italian Promotion Play-off
+86    44   yes  FA COMMUNITY SHIELD          English Super Cup
+87    45   yes  SUPERCOPA DE ESPAÑA          Spanish Super Cup
+88    46   no   TROPHÉE DES CHAMPIONS        French Super Cup
+89    47   yes  SUPERCOPPA ITALIANA          Supercoppa Italiana
+90    48   no   JOHAN CRUIJFF SCHAAL         Dutch Super Cup
+91    49   no   SUPERTAÇA                    Portuguese Super Cup
+92    50   no   SUPERCOPA ARGENTINA          Argentine Super Cup
+95    51   yes  DFL-SUPERCUP                 Germany Super Cup
+97    52   no   JAPANESE SUPER CUP           Japan Super Cup
+99    0    no   GENERIC                      Custom League
+103   0    no   GENERIC                      Testimonial
+104   29   yes  COPA AMÉRICA                 American Cup
+105   53   no   INTERNATIONAL CHAMPIONS CUP  International Champions Cup NA / SA / Asia
+106   53   no   INTERNATIONAL CHAMPIONS CUP  International Champions Cup NA / SA / Asia
+107   53   no   INTERNATIONAL CHAMPIONS CUP  International Champions Cup NA / SA / Asia
+108   0    no   GENERIC                      World Selection Challenge
+115   54   no   BELGIAN PRO LEAGUE           Jupiler Pro League + phases 155-159
+116   55   no   RUSSIAN PREMIER LEAGUE       Russian Premier Liga
+117   56   no   SUPER LEAGUE GREECE          Greece League
+118   57   no   SÜPER LIG                    Spor Toto Süper Lig
+119   58   no   PRIMERA A COLOMBIA           Liga Aguila + Liga Aguila I/II and playoffs
+120   59   no   CHINESE SUPER LEAGUE         CFA Super League
+122   60   no   BELGIAN CUP                  Belgian Cup
+123   61   no   RUSSIAN CUP                  Russian Cup
+124   62   no   GREEK CUP                    Greece Cup
+125   63   no   TURKISH CUP                  Turkish Cup
+126   64   no   COPA COLOMBIA                Colombian Cup
+127   65   no   CHINESE FA CUP               Chinese Cup
+128   66   no   BELGIAN SUPER CUP            Belgian Super Cup
+129   67   no   RUSSIAN SUPER CUP            Russian Super Cup
+130   68   no   TURKISH SUPER CUP            Turkish Super Cup
+131   69   no   COLOMBIAN SUPER CUP          Colombian Super Cup
+132   70   no   CHINESE SUPER CUP            Chinese Super Cup
+133   71   no   SCOTTISH PREMIERSHIP         Ladbrokes Premiership + First Phase, Top Six, Bottom Six
+134   71   no   SCOTTISH PREMIERSHIP         Ladbrokes Premiership + First Phase, Top Six, Bottom Six
+135   71   no   SCOTTISH PREMIERSHIP         Ladbrokes Premiership + First Phase, Top Six, Bottom Six
+136   71   no   SCOTTISH PREMIERSHIP         Ladbrokes Premiership + First Phase, Top Six, Bottom Six
+137   72   no   SCOTTISH CUP                 Scottish Cup
+141   73   no   DANISH SUPERLIGA             3F Superliga + phases 147-151
+142   74   no   DANISH CUP                   Danish Cup
+147   73   no   DANISH SUPERLIGA             3F Superliga + phases 147-151
+148   73   no   DANISH SUPERLIGA             3F Superliga + phases 147-151
+149   73   no   DANISH SUPERLIGA             3F Superliga + phases 147-151
+150   73   no   DANISH SUPERLIGA             3F Superliga + phases 147-151
+151   73   no   DANISH SUPERLIGA             3F Superliga + phases 147-151
+155   54   no   BELGIAN PRO LEAGUE           Jupiler Pro League + phases 155-159
+156   54   no   BELGIAN PRO LEAGUE           Jupiler Pro League + phases 155-159
+157   54   no   BELGIAN PRO LEAGUE           Jupiler Pro League + phases 155-159
+158   54   no   BELGIAN PRO LEAGUE           Jupiler Pro League + phases 155-159
+159   54   no   BELGIAN PRO LEAGUE           Jupiler Pro League + phases 155-159
+160   58   no   PRIMERA A COLOMBIA           Liga Aguila + Liga Aguila I/II and playoffs
+161   58   no   PRIMERA A COLOMBIA           Liga Aguila + Liga Aguila I/II and playoffs
+162   75   no   SAUDI PRO LEAGUE             KSA League
+163   76   no   BRASILEIRÃO SÉRIE B          Campeonato Brasileiro Série B
+164   77   no   KING'S CUP                   KSA Cup
+165   78   no   SAUDI SUPER CUP              KSA Super Cup
+166   0    no   GENERIC                      First Phase (competition not named)
+167   0    no   GENERIC                      Second Phase (competition not named)
+168   58   no   PRIMERA A COLOMBIA           Liga Aguila + Liga Aguila I/II and playoffs
+169   58   no   PRIMERA A COLOMBIA           Liga Aguila + Liga Aguila I/II and playoffs
+
+Not listed: set 0.
