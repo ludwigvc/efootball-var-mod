@@ -1,7 +1,7 @@
-# eFootball VAR Mod 1.1.1
+# eFootball VAR Mod 1.1.2
 
 **VAR and goal-line technology for SP Football Life 2027** (Sider 7.3.3 – 7.4.x + ReShade)
-Free mod · version 1.1.1 · December 2026
+Free mod · version 1.1.2 · December 2026
 
 The VAR checks **offside goals, penalties, red cards, second yellow cards and goal-line decisions**,
 and it can also **confirm** the referee, as it often happens on TV. Every graphic is in the style of
@@ -18,6 +18,12 @@ the score and the statistics, a missed penalty or card is given, play restarts t
 | **CHANGELOG.txt** | what changed in each version |
 | **COMPETITIONS.txt** | every competition with its graphics and goal-line technology |
 | **LICENSE.txt**, **AI_DISCLAIMER.txt** | terms of use, use of AI |
+
+**Two downloads, do not mix them up.** The mod is the zip from the GitHub releases
+(`eFootball_VAR_Mod_v1.1.2.zip`): it has `efootball_var.lua`, `efootball_var_menu.lua`,
+`goal_line_test.lua`, the ReShade add-on and the graphics. MaiconCosta222's **VAR.zip** is a different,
+optional download with only the VAR room scenes (`Scenes` and `FoulScenes.lua`): it is not the mod.
+INSTALL.md, section 0.
 
 ---
 
@@ -66,7 +72,7 @@ with no conflict seen. It is not a guarantee for every version of every mod.
 
 | Mod | Author | What it gives to the VAR | Status |
 |---|---|---|---|
-| **Goal Line Test** v6.1 | alston2016 | the referee's goal-line errors (ghost goals) for the VAR to review; set by the mod at every match | included, tested |
+| **Goal Line Test** v6.1 | alston2016 | the referee's goal-line errors (ghost goals) for the VAR to review; set by the mod at every match | included, tested (FL27 update 27.1.2: see CHANGELOG 1.1.2) |
 | **Scenes & VAR** / **VAR.zip** | MaiconCosta222 | the VAR room cutscene | optional, tested (VAR.zip: checked offline, same files) |
 | **MatchCinematics** | MaiconCosta222 | the referee at the pitch-side monitor, card scenes | optional, tested |
 | **Offside VAR** | Kris1982 | the offside line in the VAR replay, the wall on the goal line | optional, tested |
@@ -92,6 +98,20 @@ with no conflict seen. It is not a guarantee for every version of every mod.
 - **ReShade add-ons**: FLGraphics, FL Monitor Overlay, FL xG, GrassDistance, KitFabric, Offside banner
   (Kris1982), SubTicks, Shader Toggler.
 - **Other**: ShieldTackleMod, SkillMod.
+
+### Questions that come up often
+
+- **Is ReShade needed?** For the VAR graphics (CHECKING GOAL, DECISION, the goal-line graphic), yes:
+  ReShade 6.x with full add-on support. Without it the VAR works the same (reviews, disallowed goals,
+  penalties, cards, the VAR room and the replays), only without those graphics. A version that draws
+  the graphics with the game itself is being studied.
+- **Why are the officials in the VAR room in full match kit, shorts and socks?** The people in the VAR
+  room are the match officials of the game: the game gives them the referee kit for the whole match and
+  cannot dress them differently in one scene. Long trousers would need another 3D body for the
+  referees. In real life it changes from one competition to another: at the 2018 World Cup FIFA had the
+  video assistant referees wear the full kit, shorts and socks included, in the room in Moscow; in many
+  leagues they wear the referee shirt with trousers.
+- **"Disabled - FL27 signature D8"** in the Goal Line Test page: see INSTALL.md, step 4.
 
 ### Notes
 
