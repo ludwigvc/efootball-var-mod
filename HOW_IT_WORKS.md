@@ -1,4 +1,4 @@
-# eFootball VAR Mod 1.1.2 — How it works
+# eFootball VAR Mod 1.1.3 — How it works
 
 This file explains what the mod does during a match, every case in which it steps in, and every
 setting of `efootball_var.ini`. Installation: **INSTALL.md**. Bug reports: **BUG_REPORT.md**.
@@ -178,8 +178,14 @@ out (cleared, or held by the goalkeeper behind the line). The referee does not s
   goal-line replay with **GOAL**, then **GOAL** (VAR DECISION), kick-off.
 
 A ball that goes into the net is a goal as usual.
+**Scorer:** the player of the attacking team who last touched the ball before it crossed the line.
+If the goalkeeper or a defender touches it only after it is already over the line (for example the
+goalkeeper picks it up behind the line while the decision is held), the game would record an own goal:
+since 1.1.3 the mod gives the goal to that attacking player. A ball last touched by a defender before
+it crosses the line stays as the game records it.
 **Settings:** `goal_line_missed_cm` (0 = off).
-**Status:** confirmed in game.
+**Status:** confirmed in game. The scorer correction: the mechanism is confirmed in game (see 11), this
+exact case not yet.
 
 ### 5.4 Close goal → goal-line technology replay
 **When:** a goal where the whole ball crossed the line by at most `goal_line_close_cm` (10 cm).
@@ -214,6 +220,14 @@ The mod follows this rule:
 | Light contact | The referee's call: never reviewed |
 | Plain foul (no card) | Given at once, or missed by the referee with a chance of `penalty_missed_pct` (30 %) and given by the VAR |
 | Foul worth a yellow or a red card | Always given at once, never reviewed |
+
+**Scorer of a penalty:** a penalty that goes in off the goalkeeper or a post is the penalty taker's
+goal, as in real football. The game alone counts it as an own goal of the goalkeeper when he touches
+the ball last. Since 1.1.3 the mod gives it to the taker (or to the attacking player who touched the
+ball last after the kick, for example on a rebound), up to 4 seconds after that touch. A goal the game
+already gives to a player of the attacking team is never changed.
+**Status:** the mechanism is confirmed in game (see 11); a penalty that goes in off the goalkeeper has
+not been seen yet.
 
 ### 6.1 Penalty missed by the referee → given by the VAR
 **What you see:** play goes on for a few seconds (at most about 7 s, or until the ball goes out or the
@@ -267,6 +281,11 @@ second yellow card (`card_review = 1`).
 
 With MatchCinematics, a red card given by the VAR uses its scene with the referee at the monitor:
 the check graphic appears when the referee reaches the monitor, the decision with the card.
+
+**Without the VAR scenes** (VAR.zip not found, or FoulScenes.lua loaded before the mod, see INSTALL.md
+section 5) the decision is still corrected, but no scene is added: the game shows the final card once,
+with the CHECK and DECISION graphics. Before 1.1.3 the scene meant for the VAR room was left to the
+game, which played its card animation instead, so the card was shown up to three times in a row.
 
 ---
 
@@ -345,6 +364,12 @@ Details: `SiderAddons\content\efootball_var\overlay\README_VAR_graphics.txt`.
   graphic.
 - **Restarts**: free kick from the offside spot, free kick after a foul, goal kick after a ghost goal,
   penalty, kick-off after a confirmed or awarded goal.
+- **Scorer** (1.1.3): a penalty that goes in off the goalkeeper or a post counts for the taker, and a
+  goal given after a "goal not seen" counts for the attacking player who last touched the ball before
+  it crossed the line, instead of an own goal. The mod writes the scorer before the game records the
+  goal, so the score banner, Match Events, the highlights and the player statistics all show the same
+  player. Confirmed in game with `scorer_fix_test` (every goal given to the team-mate who touched the
+  ball before the scorer: the score banner and the highlights showed that player).
 
 ---
 
@@ -463,6 +488,8 @@ These settings make a case happen at every chance, so that you can see it or rep
 | `goal_line_test` | 1 = the next goal is not given (the ball is in the net, the referee gives a goal kick or a corner); then back to 0 by itself |
 | `goal_line_save_cm` = 300 | every chance near the goal is treated as a save on the line |
 | `penalty_confirm_test` | not written in the file, add it by hand: 1 = every foul becomes a penalty that the referee confirms at the monitor (COM vs COM matches) |
+| `scorer_fix_test` | not written in the file, add it by hand: 1 = every goal is given to the team-mate who touched the ball before the scorer (to see that the scorer written by the mod reaches the banner, Match Events and statistics) |
+| `var_scenes_test_off` | not written in the file, add it by hand: 1 = card and penalty reviews behave as if the VAR scenes were missing (graphics only, the game's scene once) |
 
 To see many cases quickly: a COM vs COM match on Superstar difficulty, with one of these settings at 1.
 
@@ -491,8 +518,9 @@ Restart the game after a change. The mod converts new or changed room PNGs at th
   a match (a user's screenshot shows Sider 7.4.3 reading the score). The log says which Sider version is running (`SIDER: versione ...`).
 - The mod runs without LuaJIT's compiler (this avoids a crash of LuaJIT inside Sider), so you may notice
   **short hitches**, mostly in the menu before the first match and when a VAR graphic is prepared.
-- The scorer of a goal given by the VAR after a "goal not seen" is the last player the game recorded
-  on the ball: it can turn out as an own goal.
+- The scorer of a goal given after a "goal not seen" is the last attacking player on the ball when it
+  crossed the line (1.1.3). If a defender touched it last before the line, it stays an own goal, as the
+  game records it.
 - After a ghost goal the restart is a goal kick, not a dropped ball (the game has none).
 - The offside check of regular goals reads the possession changes recorded by the game, not every
   touch: some decisive passes are not found, and then there is no check.

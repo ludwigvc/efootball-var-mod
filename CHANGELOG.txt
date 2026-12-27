@@ -1,6 +1,40 @@
 eFootball VAR Mod - Changelog
 =============================
 
+1.1.3 (28 December 2026, build 1.1z23) - right scorer after a penalty or a goal not seen, card shown once
+- Penalty registered as an own goal (reported on Evoweb: "after VAR and goal line gave me a goal on a
+  close penalty kick, it was registered as own goal rather than the scorer Mbappe"): the game takes the
+  scorer from the last player it recorded on the ball. When the goalkeeper touches a penalty and it
+  still goes in, or touches the ball after it is already over the line while the mod holds a "goal not
+  seen", the game records an own goal of the goalkeeper. Now the mod writes the right scorer before the
+  game records the goal: the penalty taker (or the attacking player who touched the ball last after the
+  kick, for a rebound), and for a goal not seen the attacking player who last touched the ball before it
+  crossed the line. It only ever turns an own goal into a goal of the attacking team; a goal the game
+  gives to an attacking player is never changed, and a ball last touched by a defender before the line
+  stays an own goal. The score banner, Match Events, the highlights and the player statistics all take
+  the corrected scorer, because they all come from the same record.
+- Card animation played three times in a row after a VAR decision (reported on Evoweb): when the VAR
+  scenes are not available (VAR.zip not found, or FoulScenes.lua from VAR.zip loaded before the mod),
+  the step meant for the VAR room was left to the game, which played a card scene there instead: card
+  on the pitch, card instead of the VAR room, card of the decision. Now, without the VAR scenes, the mod
+  corrects the decision as before but adds no scene: the game shows the final card once, with the CHECK
+  and DECISION graphics. With the VAR scenes nothing changes. The mod's page still says with a "!!" line
+  if the VAR cutscene is off and why (INSTALL.md, section 5: do not load FoulScenes.lua).
+- Testing only (not written in the ini, add by hand): scorer_fix_test = 1, var_scenes_test_off = 1
+  (HOW_IT_WORKS.md, "Testing only").
+- Checked in game by the author (28 Dec 2026, COM vs COM, Serie A, FL_2027.exe 27.1.1):
+  - the scorer written by the mod reaches everything: with scorer_fix_test = 1 every goal went to the
+    team-mate who had touched the ball before the scorer, and the score banner, the goal caption of the
+    highlights ("Goal Scorer 9 Marcus Thuram / Assist 9 Marcus Thuram") and the full-time scorers all
+    showed that player (3 goals, both teams);
+  - goals not seen (goal_line_missed_test = 1): the mod armed the attacking player at the line and the
+    game gave the goal to an attacking player, so nothing was changed (2 goals);
+  - no errors of efootball_var.lua in sider.log, the game closed normally.
+  Not yet seen in a match (automated tests only): a penalty that goes in off the goalkeeper, a goal not
+  seen touched by the goalkeeper behind the line, a card review without the VAR scenes (no foul was
+  whistled in the test match).
+- Only efootball_var.lua changed (and the documents): see INSTALL.md, "Updating".
+
 1.1.2 (27 December 2026, build 1.1z22a) - Goal Line Test on FL27 update 27.1.2, clearer downloads
 - Goal Line Test "Disabled - FL27 signature D8" (reported on FL_2027.exe of update 27.1.2): the exe of
   update 27.1.2 has one more section (.smk, 2 MB) than the exe Goal Line Test v6.1 was made on, so two
