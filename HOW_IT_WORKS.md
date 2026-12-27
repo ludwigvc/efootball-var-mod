@@ -1,4 +1,4 @@
-# eFootball VAR Mod 1.1 — How it works
+# eFootball VAR Mod 1.1.1 — How it works
 
 This file explains what the mod does during a match, every case in which it steps in, and every
 setting of `efootball_var.ini`. Installation: **INSTALL.md**. Bug reports: **BUG_REPORT.md**.
@@ -479,8 +479,8 @@ Restart the game after a change. The mod converts new or changed room PNGs at th
 
 - Tested by the author on one PC (Windows, SP Football Life 2027, Sider 7.3.3, ReShade 6.9.0).
   Other setups may behave differently: please report problems (BUG_REPORT.md).
-- **Sider 7.4.x**: supported since 1.1, checked on the code of Sider 7.4.1 but not yet in a match. The
-  log says which Sider version is running (`SIDER: versione ...`).
+- **Sider 7.4.x**: supported since 1.1, checked on the code of Sider 7.4.1; not tested by the author in
+  a match (a user's screenshot shows Sider 7.4.3 reading the score). The log says which Sider version is running (`SIDER: versione ...`).
 - The mod runs without LuaJIT's compiler (this avoids a crash of LuaJIT inside Sider), so you may notice
   **short hitches**, mostly in the menu before the first match and when a VAR graphic is prepared.
 - The scorer of a goal given by the VAR after a "goal not seen" is the last player the game recorded
