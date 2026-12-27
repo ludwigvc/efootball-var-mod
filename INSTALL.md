@@ -1,13 +1,26 @@
-# eFootball VAR Mod 1.1.1 — Installation
+# eFootball VAR Mod 1.1.2 — Installation
 
 How the mod works: **HOW_IT_WORKS.md**. Bug reports: **BUG_REPORT.md**.
+
+---
+
+## 0. Which download is which
+
+| Download | From | What is in it |
+|---|---|---|
+| **eFootball_VAR_Mod_v1.1.2.zip** — **the mod** | GitHub releases of the mod (link in the first post of the Evoweb thread) | `efootball_var.lua`, `efootball_var_menu.lua`, `efootball_var.ini`, `goal_line_test.lua` (alston2016), `var_overlay.addon64`, `reshade-var`, `content\efootball_var` |
+| **VAR.zip** (optional) | MaiconCosta222's thread | only the VAR room scenes: `VAR\Scenes` and `VAR\modules\FoulScenes.lua` |
+
+If you only have `Scenes` and `FoulScenes.lua`, you downloaded VAR.zip, not the mod: the three
+`lua.module` lines of step 2 refer to files of the mod's zip.
 
 ---
 
 ## 1. Requirements
 
 **Required**
-- **SP Football Life 2027** (PC, Windows).
+- **SP Football Life 2027** (PC, Windows), with or without update **27.1.2** (both `FL_2027.exe`
+  versions are supported; see step 4 for Goal Line Test on 27.1.2).
 - **Sider 7.3.3 – 7.4.x** (tested in game with 7.3.3, the Sider of SP Football Life 2027; Sider 7.4.1
   supported since 1.1, checked on its code; a user's screenshot shows it working on Sider 7.4.3).
 - **ReShade 6.x with full add-on support** (the installer variant "with full add-on support"; tested
@@ -91,11 +104,16 @@ anti-aliasing effect (FXAA, SMAA...), keep **VarOverlay after it** in the effect
 1. ReShade overlay > tab **Add-ons**: **VAR Overlay** is in the list and enabled.
 2. **General Settings** before a match: the **VAR+GLT** row is there (On).
 3. `SiderAddons\content\efootball_var\efootball_var.log`: the first lines say
-   `eFootball VAR Mod v1.1.1 (build 1.1z20)` and which optional mods were found.
+   `eFootball VAR Mod v1.1.2 (build 1.1z22a)` and which optional mods were found.
 4. **Goal Line Test**: if the mod's page in the Sider overlay starts with
    `!! Goal Line Test is NOT loaded`, the `lua.module = "goal_line_test.lua"` line is missing or comes
    after `efootball_var.lua`. Without it the VAR works, but the referee never makes goal-line errors
    for the VAR to correct (no ghost goals).
+   **FL27 update 27.1.2:** its `FL_2027.exe` has one more section, and Goal Line Test v6.1 alone stops
+   with `Disabled - FL27 signature D8`. Since 1.1.2 `efootball_var_menu.lua` lets it start on that
+   exe, if `lua.module = "efootball_var_menu.lua"` comes **before** `lua.module = "goal_line_test.lua"`
+   (as in step 2). If the mod's page says `!! Goal Line Test v6.1 did not start on this FL_2027.exe
+   (update 27.1.2)`, fix that order and restart the game.
 5. **ReShade add-on**: if the mod's page starts with `!! ReShade add-on NOT loaded`, ReShade is not the
    variant "with full add-on support", or `var_overlay.addon64` is missing or of another version. The
    VAR still works, but without its graphics.
@@ -103,10 +121,12 @@ anti-aliasing effect (FXAA, SMAA...), keep **VarOverlay after it** in the effect
    `cpk.root` folder; `!! VAR cutscene OFF: another module already uses its hook` means FoulScenes.lua
    is loaded (section 5).
 
-### Updating from 1.1 or 1.0 Stable
+### Updating from 1.1.1, 1.1 or 1.0 Stable
 
-Close the game and replace `SiderAddons\modules\efootball_var.lua` with the one of this package. Nothing
-else changed: settings, graphics and `sider.ini` stay as they are. Check that `goal_line_test.lua` is in
+Close the game and replace `SiderAddons\modules\efootball_var.lua` **and**
+`SiderAddons\modules\efootball_var_menu.lua` with the ones of this package. Nothing else changed:
+settings, graphics and `sider.ini` stay as they are (only check that `efootball_var_menu.lua` comes
+before `goal_line_test.lua`). Check that `goal_line_test.lua` is in
 `SiderAddons\modules` and loaded by `sider.ini` (step 2).
 
 ---

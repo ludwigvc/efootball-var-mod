@@ -1,4 +1,4 @@
-# eFootball VAR Mod 1.1.1 — How it works
+# eFootball VAR Mod 1.1.2 — How it works
 
 This file explains what the mod does during a match, every case in which it steps in, and every
 setting of `efootball_var.ini`. Installation: **INSTALL.md**. Bug reports: **BUG_REPORT.md**.
@@ -159,6 +159,14 @@ goals everybody sees not going in).
 
 **Settings:** `goal_line_review`, `goal_line_errors_cm`, `goal_line_replay`.
 **Status:** confirmed in game.
+
+**FL27 update 27.1.2.** Goal Line Test v6.1 checks the header of `FL_2027.exe` before it starts. The
+exe of update 27.1.2 has one more section (`.smk`), so two header values differ (number of sections,
+image size) and Goal Line Test stops with `Disabled - FL27 signature D8`, although the game code it
+checks and hooks is the same (compared byte by byte on the two exes). On that exe only, and only when
+all that code is the same, `efootball_var_menu.lua` shows Goal Line Test the two values of the previous
+exe while the Sider modules start, and `efootball_var.lua` puts the real values back right after. The
+file of Goal Line Test is not changed. The log line `GOAL LINE TEST E EXE` says what happened.
 
 ### 5.3 Goal not seen (the whole ball over the line, then back out)
 **When:** the ball crosses the line entirely by less than `goal_line_missed_cm` (10 cm) and comes back

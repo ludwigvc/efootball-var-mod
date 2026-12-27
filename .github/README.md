@@ -1,6 +1,6 @@
 # eFootball VAR Mod
 
-**VAR and goal-line technology for SP Football Life 2027** (Sider 7.3.3 – 7.4.1 + ReShade).
+**VAR and goal-line technology for SP Football Life 2027** (Sider 7.3.3 – 7.4.x + ReShade).
 By **Gigilgrafico**, with **alston2016** for the goal-line technology part. Free, always.
 
 ### [⬇ Download the latest version](https://github.com/ludwigvc/efootball-var-mod/releases/latest)
@@ -30,8 +30,8 @@ statistics, a missed penalty or card is given, and play restarts the right way.
 
 ## Requirements
 
-- SP Football Life 2027 (PC)
-- Sider 7.3.3 – 7.4.1 with Lua and LuaJIT extensions enabled
+- SP Football Life 2027 (PC), with or without update 27.1.2
+- Sider 7.3.3 – 7.4.x with Lua and LuaJIT extensions enabled
 - ReShade 6.x with full add-on support
 
 Optional, not included: **Scenes & VAR** and **MatchCinematics** by MaiconCosta222 (VAR room and

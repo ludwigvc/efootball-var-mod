@@ -1,4 +1,4 @@
-# eFootball VAR Mod 1.1.1 — Reporting a bug
+# eFootball VAR Mod 1.1.2 — Reporting a bug
 
 Thank you for reporting: every report with the right files makes the next version better.
 The mod writes everything it does in a log, so with the files below the problem can usually be found
@@ -9,7 +9,7 @@ without asking you to play the match again.
 ## 1. Before you report
 
 - Check that you have the latest version (first line of `efootball_var.log`:
-  `eFootball VAR Mod v1.1.1 (build ...)`).
+  `eFootball VAR Mod v1.1.2 (build ...)`).
 - Check that the **testing settings are at 0** in `efootball_var.ini` (`card_review_test`,
   `penalty_review_test`, `penalty_line_test`, `offside_check_test`, `goal_line_missed_test`,
   `goal_line_test`) unless you set them on purpose.
