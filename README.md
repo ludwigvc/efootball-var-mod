@@ -1,7 +1,7 @@
-# eFootball VAR Mod 1.1.2
+# eFootball VAR Mod 1.1.3
 
 **VAR and goal-line technology for SP Football Life 2027** (Sider 7.3.3 – 7.4.x + ReShade)
-Free mod · version 1.1.2 · December 2026
+Free mod · version 1.1.3 · December 2026
 
 The VAR checks **offside goals, penalties, red cards, second yellow cards and goal-line decisions**,
 and it can also **confirm** the referee, as it often happens on TV. Every graphic is in the style of
@@ -20,7 +20,7 @@ the score and the statistics, a missed penalty or card is given, play restarts t
 | **LICENSE.txt**, **AI_DISCLAIMER.txt** | terms of use, use of AI |
 
 **Two downloads, do not mix them up.** The mod is the zip from the GitHub releases
-(`eFootball_VAR_Mod_v1.1.2.zip`): it has `efootball_var.lua`, `efootball_var_menu.lua`,
+(`eFootball_VAR_Mod_v1.1.3.zip`): it has `efootball_var.lua`, `efootball_var_menu.lua`,
 `goal_line_test.lua`, the ReShade add-on and the graphics. MaiconCosta222's **VAR.zip** is a different,
 optional download with only the VAR room scenes (`Scenes` and `FoulScenes.lua`): it is not the mod.
 INSTALL.md, section 0.
