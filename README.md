@@ -1,7 +1,7 @@
-# eFootball VAR Mod 1.1
+# eFootball VAR Mod 1.1.1
 
-**VAR and goal-line technology for SP Football Life 2027** (Sider 7.3.3 – 7.4.1 + ReShade)
-Free mod · version 1.1 · December 2026
+**VAR and goal-line technology for SP Football Life 2027** (Sider 7.3.3 – 7.4.x + ReShade)
+Free mod · version 1.1.1 · December 2026
 
 The VAR checks **offside goals, penalties, red cards, second yellow cards and goal-line decisions**,
 and it can also **confirm** the referee, as it often happens on TV. Every graphic is in the style of
@@ -67,7 +67,7 @@ with no conflict seen. It is not a guarantee for every version of every mod.
 | Mod | Author | What it gives to the VAR | Status |
 |---|---|---|---|
 | **Goal Line Test** v6.1 | alston2016 | the referee's goal-line errors (ghost goals) for the VAR to review; set by the mod at every match | included, tested |
-| **Scenes & VAR** | MaiconCosta222 | the VAR room cutscene | optional, tested |
+| **Scenes & VAR** / **VAR.zip** | MaiconCosta222 | the VAR room cutscene | optional, tested (VAR.zip: checked offline, same files) |
 | **MatchCinematics** | MaiconCosta222 | the referee at the pitch-side monitor, card scenes | optional, tested |
 | **Offside VAR** | Kris1982 | the offside line in the VAR replay, the wall on the goal line | optional, tested |
 | **handball.lua** 0.21-R23 | distinghamm_joulie | handball penalties for the VAR to review | optional, supported, **not yet tested in game** |

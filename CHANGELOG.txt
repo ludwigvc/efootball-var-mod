@@ -1,6 +1,35 @@
 eFootball VAR Mod - Changelog
 =============================
 
+1.1.1 (27 December 2026, build 1.1z20) - fixes for the reports on Evoweb after 1.1
+- Disallowed goal, then celebration and kick-off when YOU take the restart (reported by Octa and
+  Monty_Cristo): after the VAR disallowed a goal against a human team, taking the goal kick or free
+  kick later than about 20-40 seconds brought up the celebration guide and a kick-off. The cause was
+  a safety step of the mod meant for a game that never restarts: it put the goal back in the restart
+  data while the game was only waiting for the human player to kick. Now the mod does that only if
+  the game is really stuck (its restart sequence has not moved for 40 s, 25 s for ghost goals, before
+  the restart is ready); once the restart is ready it never touches it, and if it cannot read the
+  sequence it does nothing.
+  Workaround for 1.1: take the restart within about 20 seconds.
+- Goal disallowed for an attacking foul: the free kick now uses the same restart data as a real free
+  kick (before, it used the goal's data, the same problem as above).
+- Ghost goals on a new install: the goal kick now uses the data of a real goal kick from the first
+  match (before, until the mod had seen a real goal kick, it kept the goal's data).
+- ReShade add-on not loaded: an English warning at the top of the mod's page in the Sider overlay, as
+  for Goal Line Test, with what to check. The VAR works without it, only without its graphics.
+- VAR cutscene: the "Scenes & VAR 0.1 FIX" download is no longer online. MaiconCosta222's VAR.zip
+  (the VAR scenes only) works: the mod now finds the VAR scenes and MatchCinematics in ANY cpk.root
+  folder of sider.ini (before only in livecpk\VAR_Scenes and livecpk\MatchCinematics). Do not load the
+  FoulScenes.lua that comes in VAR.zip: eFootball VAR Mod already does that job and the two clash
+  (INSTALL.md, section 5). The mod's page says if the VAR cutscene is off and why.
+- Sider 7.4.x: a user's screenshot confirms Sider 7.4.3 ("VAR: punteggio ok").
+- Checked in game by the author (COM vs COM, LaLiga, two matches): a ghost goal disallowed by the VAR,
+  the mod saw the goal kick ready and left it alone, play restarted 8 s later with no celebration;
+  goals confirmed by the VAR as before; the log finds the VAR scenes in livecpk\VAR_Scenes.
+  Not yet checked in game (automated tests only): a human player waiting more than 40 s before the
+  restart, VAR.zip in a folder other than livecpk\VAR_Scenes.
+- Only efootball_var.lua changed (and the documents): see INSTALL.md, "Updating".
+
 1.1 (26 December 2026, build 1.1z19)
 - Sider 7.4.x: the mod now works with Sider 7.4.1 too. Before, with Sider 7.4.x the VAR could not read
   the score and never reviewed goals (log: "PUNTEGGIO: NO (versione di Sider diversa)"). The mod now

@@ -1,4 +1,4 @@
-# eFootball VAR Mod 1.1 — Installation
+# eFootball VAR Mod 1.1.1 — Installation
 
 How the mod works: **HOW_IT_WORKS.md**. Bug reports: **BUG_REPORT.md**.
 
@@ -8,13 +8,14 @@ How the mod works: **HOW_IT_WORKS.md**. Bug reports: **BUG_REPORT.md**.
 
 **Required**
 - **SP Football Life 2027** (PC, Windows).
-- **Sider 7.3.3 – 7.4.1** (tested in game with 7.3.3, the Sider of SP Football Life 2027; Sider 7.4.1
-  supported since 1.1, checked on its code).
+- **Sider 7.3.3 – 7.4.x** (tested in game with 7.3.3, the Sider of SP Football Life 2027; Sider 7.4.1
+  supported since 1.1, checked on its code; a user's screenshot shows it working on Sider 7.4.3).
 - **ReShade 6.x with full add-on support** (the installer variant "with full add-on support"; tested
   with ReShade 6.9.0), installed on the game's `FL_2027.exe` (DirectX 11).
 
 **Optional** (not included: download them from their authors; see [section 5](#5-optional-mods))
-- **Scenes & VAR** by MaiconCosta222: the VAR room cutscene.
+- **Scenes & VAR** by MaiconCosta222: the VAR room cutscene. The old "Scenes & VAR 0.1 FIX" link is
+  dead; use his **VAR.zip** (VAR scenes only), see [section 5](#5-optional-mods).
 - **MatchCinematics** by MaiconCosta222: the referee at the pitch-side monitor and the card scenes.
 - **Offside VAR** by Kris1982: the offside line in the VAR replay and the wall on the goal line.
 - **handball.lua** by distinghamm_joulie: handball penalties reviewed by the VAR.
@@ -90,13 +91,19 @@ anti-aliasing effect (FXAA, SMAA...), keep **VarOverlay after it** in the effect
 1. ReShade overlay > tab **Add-ons**: **VAR Overlay** is in the list and enabled.
 2. **General Settings** before a match: the **VAR+GLT** row is there (On).
 3. `SiderAddons\content\efootball_var\efootball_var.log`: the first lines say
-   `eFootball VAR Mod v1.1 (build 1.1z19)` and which optional mods were found.
+   `eFootball VAR Mod v1.1.1 (build 1.1z20)` and which optional mods were found.
 4. **Goal Line Test**: if the mod's page in the Sider overlay starts with
    `!! Goal Line Test is NOT loaded`, the `lua.module = "goal_line_test.lua"` line is missing or comes
    after `efootball_var.lua`. Without it the VAR works, but the referee never makes goal-line errors
    for the VAR to correct (no ghost goals).
+5. **ReShade add-on**: if the mod's page starts with `!! ReShade add-on NOT loaded`, ReShade is not the
+   variant "with full add-on support", or `var_overlay.addon64` is missing or of another version. The
+   VAR still works, but without its graphics.
+6. **VAR cutscene**: a line `-- Optional: VAR cutscene OFF` means the VAR scenes were not found in any
+   `cpk.root` folder; `!! VAR cutscene OFF: another module already uses its hook` means FoulScenes.lua
+   is loaded (section 5).
 
-### Updating from 1.0 Stable
+### Updating from 1.1 or 1.0 Stable
 
 Close the game and replace `SiderAddons\modules\efootball_var.lua` with the one of this package. Nothing
 else changed: settings, graphics and `sider.ini` stay as they are. Check that `goal_line_test.lua` is in
@@ -125,7 +132,7 @@ Download them from their authors and install them following their instructions. 
 
 | Mod | Folder | `sider.ini` |
 |---|---|---|
-| **Scenes & VAR** (MaiconCosta222) | exactly `SiderAddons\livecpk\VAR_Scenes` | `cpk.root = ".\livecpk\VAR_Scenes"` |
+| **Scenes & VAR** or **VAR.zip** (MaiconCosta222) | best `SiderAddons\livecpk\VAR_Scenes` (since 1.1.1 any `cpk.root` folder works) | `cpk.root = ".\livecpk\VAR_Scenes"` |
 | **MatchCinematics** (MaiconCosta222) | `SiderAddons\livecpk\MatchCinematics` | `cpk.root = ".\livecpk\MatchCinematics"`, **below** the VAR_Scenes line |
 | **Offside VAR** (Kris1982) | its files (module, add-on, `reshade-offside`, wall model in `livecpk\root`) | `lua.module = "offside.lua"` before `goal_line_test.lua`, and its `cpk.root = ".\livecpk\root"` |
 | **handball.lua** (distinghamm_joulie) | `SiderAddons\modules\handball.lua` | `lua.module = "handball.lua"` |
@@ -137,6 +144,18 @@ cpk.root = ".\livecpk\VAR_Scenes"
 cpk.root = ".\livecpk\MatchCinematics"
 cpk.root = ".\livecpk\root"
 ```
+
+**VAR.zip** (MaiconCosta222, the VAR scenes only; link in the Evoweb thread of this mod). Inside the zip
+the scenes are in `VAR\Scenes\common\...`. Two ways, both fine since 1.1.1:
+- recommended: copy the **content** of `VAR\Scenes` (the folder `common`) into
+  `SiderAddons\livecpk\VAR_Scenes\`, so that you get `SiderAddons\livecpk\VAR_Scenes\common\demo\...`,
+  and use `cpk.root = ".\livecpk\VAR_Scenes"`;
+- or keep the zip's own layout (`SiderAddons\Scenes\common\...` with `cpk.root = ".\Scenes"`).
+
+Do **not** add `lua.module = "FoulScenes.lua"` from VAR.zip (nor its `copy to sider.ini.txt` module line):
+eFootball VAR Mod already changes the game's scene lists itself, on the same spot. If FoulScenes.lua is
+loaded first, the mod's page in the Sider overlay shows a `!!` line: remove that `lua.module` line and
+keep only the `cpk.root` line.
 
 With Offside VAR also add `.\reshade-offside\Shaders` and `.\reshade-offside\Textures` to the ReShade
 search paths, as its instructions say.
