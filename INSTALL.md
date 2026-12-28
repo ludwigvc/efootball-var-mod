@@ -1,4 +1,4 @@
-# eFootball VAR Mod 1.1.3 — Installation
+# eFootball VAR Mod 1.1.4 — Installation
 
 How the mod works: **HOW_IT_WORKS.md**. Bug reports: **BUG_REPORT.md**.
 
@@ -8,7 +8,7 @@ How the mod works: **HOW_IT_WORKS.md**. Bug reports: **BUG_REPORT.md**.
 
 | Download | From | What is in it |
 |---|---|---|
-| **eFootball_VAR_Mod_v1.1.3.zip** — **the mod** | GitHub releases of the mod (link in the first post of the Evoweb thread) | `efootball_var.lua`, `efootball_var_menu.lua`, `efootball_var.ini`, `goal_line_test.lua` (alston2016), `var_overlay.addon64`, `reshade-var`, `content\efootball_var` |
+| **eFootball_VAR_Mod_v1.1.4.zip** — **the mod** | GitHub releases of the mod (link in the first post of the Evoweb thread) | `efootball_var.lua`, `efootball_var_menu.lua`, `efootball_var.ini`, `goal_line_test.lua` (alston2016), `var_overlay.addon64`, `reshade-var`, `content\efootball_var` |
 | **VAR.zip** (optional) | MaiconCosta222's thread | only the VAR room scenes: `VAR\Scenes` and `VAR\modules\FoulScenes.lua` |
 
 If you only have `Scenes` and `FoulScenes.lua`, you downloaded VAR.zip, not the mod: the three
@@ -104,7 +104,7 @@ anti-aliasing effect (FXAA, SMAA...), keep **VarOverlay after it** in the effect
 1. ReShade overlay > tab **Add-ons**: **VAR Overlay** is in the list and enabled.
 2. **General Settings** before a match: the **VAR+GLT** row is there (On).
 3. `SiderAddons\content\efootball_var\efootball_var.log`: the first lines say
-   `eFootball VAR Mod v1.1.3 (build 1.1z23)` and which optional mods were found.
+   `eFootball VAR Mod v1.1.4 (build 1.1z24)` and which optional mods were found.
 4. **Goal Line Test**: if the mod's page in the Sider overlay starts with
    `!! Goal Line Test is NOT loaded`, the `lua.module = "goal_line_test.lua"` line is missing or comes
    after `efootball_var.lua`. Without it the VAR works, but the referee never makes goal-line errors
@@ -123,7 +123,7 @@ anti-aliasing effect (FXAA, SMAA...), keep **VarOverlay after it** in the effect
 
 ### Updating
 
-- **From 1.1.2:** close the game and replace only `SiderAddons\modules\efootball_var.lua` with the
+- **From 1.1.3 or 1.1.2:** close the game and replace only `SiderAddons\modules\efootball_var.lua` with the
   one of this package. Nothing else changed: settings, graphics and `sider.ini` stay as they are.
 - **From 1.1.1, 1.1 or 1.0 Stable:** close the game and replace `SiderAddons\modules\efootball_var.lua`
   **and** `SiderAddons\modules\efootball_var_menu.lua` with the ones of this package. Settings,

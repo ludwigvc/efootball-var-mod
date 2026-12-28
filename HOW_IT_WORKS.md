@@ -1,4 +1,4 @@
-# eFootball VAR Mod 1.1.3 — How it works
+# eFootball VAR Mod 1.1.4 — How it works
 
 This file explains what the mod does during a match, every case in which it steps in, and every
 setting of `efootball_var.ini`. Installation: **INSTALL.md**. Bug reports: **BUG_REPORT.md**.
@@ -93,7 +93,12 @@ and the attack ends in a goal.
 
 **What you see:** the goal and the celebration, then the VAR check: **POSSIBLE OFFSIDE**
 (VAR CHECK), the VAR room, the replay that freezes on the pass with the offside line, the players'
-protests, **NO GOAL** (VAR DECISION – OFFSIDE).
+protests, **NO GOAL** (VAR DECISION – OFFSIDE), and the crowd reacts (see [section 11](#11-after-a-decision-score-statistics-highlights)).
+
+Since 1.1.4 the first second after the goal is the one of a normal goal: until the VAR replay the
+game's restart is the kick-off of a normal goal, and the free kick is written when the replay starts
+(before, the players lined up for the free kick, running towards the halfway line, before the
+celebration). The VAR cutscene ends with the full shot of the stand (about 3 s; it was cut to 1 s).
 
 **Result:** the goal is disallowed (score, match events, statistics) and play restarts with a **free
 kick from the offside spot**.
@@ -101,6 +106,7 @@ kick from the offside spot**.
 **Settings:** `offside_delay`, `offside_delay_margin_cm`, `protests_after_replay`.
 **Status:** confirmed in game. The words with the reason on this graphic (POSSIBLE OFFSIDE,
 VAR DECISION – OFFSIDE) are not yet confirmed in game (the tests showed CHECKING GOAL / NO GOAL).
+**Status of the 1.1.4 changes:** confirmed in game on a real offside goal (28 Dec 2026): kick-off of a normal goal at the moment of the goal, nobody going towards the halfway line in the first 3 seconds (the scoring team went to celebrate), full stand shot (about 2.7 s), free kick written when the replay started, NO GOAL, the teams lined up for the free kick from the offside spot (the match then ended: time was up, so the kick itself was not taken). The restart with that free kick was also checked on a normal goal with `offside_kickoff_test = 4`.
 
 ### 4.2 Tight but regular goal → checked and confirmed
 **When:** a regular goal where the scorer was onside by at most `offside_check_cm` (40 cm) when the
@@ -364,6 +370,13 @@ Details: `SiderAddons\content\efootball_var\overlay\README_VAR_graphics.txt`.
   graphic.
 - **Restarts**: free kick from the offside spot, free kick after a foul, goal kick after a ghost goal,
   penalty, kick-off after a confirmed or awarded goal.
+- **Crowd** (1.1.4): when **NO GOAL** (or GOAL-LINE: NO GOAL) appears, the fans of the team that
+  scored whistle and the fans of the other team cheer, and the chants for the scorer stop. When the VAR
+  confirms a goal, the fans of the scoring team sing the goal again (if the game is already playing
+  their goal chant, it is kept) and the other fans whistle. The mod can only replace crowd sounds that
+  the game asks for: the reaction uses the next ones in the 25 seconds after the decision, until 3
+  seconds after play restarts (in the test the first came 1.1 seconds after DECISION: GOAL). If the
+  game asks for none, there is no reaction.
 - **Scorer** (1.1.3): a penalty that goes in off the goalkeeper or a post counts for the taker, and a
   goal given after a "goal not seen" counts for the attacking player who last touched the ball before
   it crossed the line, instead of an own goal. The mod writes the scorer before the game records the
@@ -490,6 +503,7 @@ These settings make a case happen at every chance, so that you can see it or rep
 | `penalty_confirm_test` | not written in the file, add it by hand: 1 = every foul becomes a penalty that the referee confirms at the monitor (COM vs COM matches) |
 | `scorer_fix_test` | not written in the file, add it by hand: 1 = every goal is given to the team-mate who touched the ball before the scorer (to see that the scorer written by the mod reaches the banner, Match Events and statistics) |
 | `var_scenes_test_off` | not written in the file, add it by hand: 1 = card and penalty reviews behave as if the VAR scenes were missing (graphics only, the game's scene once) |
+| `offside_kickoff_test` | not written in the file, add it by hand: 1 = offside goals as before 1.1.4 (the free kick from the moment of the goal); 2 = alternate (1st goal new, 2nd old...) to compare; 3 = on normal goals, a free kick written in the restart for 3 s one frame after every other goal (the test that showed the first second is decided at the goal); 4 = on normal goals, the free kick written when the replay starts, as for a disallowed offside goal (play restarts with that free kick). The log (`CALCIO D'INIZIO AL GOL`) has the average positions of the teams in the first 3 s |
 
 To see many cases quickly: a COM vs COM match on Superstar difficulty, with one of these settings at 1.
 
@@ -522,6 +536,8 @@ Restart the game after a change. The mod converts new or changed room PNGs at th
   crossed the line (1.1.3). If a defender touched it last before the line, it stays an own goal, as the
   game records it.
 - After a ghost goal the restart is a goal kick, not a dropped ball (the game has none).
+- The crowd reaction to a VAR decision replaces the crowd sounds the game asks for in the next 25
+  seconds; it cannot add a sound on its own, so sometimes only one of the two crowds reacts, or none.
 - The offside check of regular goals reads the possession changes recorded by the game, not every
   touch: some decisive passes are not found, and then there is no check.
 - **STATISTICS screen**: scorer positions calibrated for Serie A, Serie BKT (SPFL graphics), LaLiga and
