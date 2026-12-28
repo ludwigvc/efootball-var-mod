@@ -1,7 +1,7 @@
 eFootball VAR Mod - Changelog
 =============================
 
-1.1.4 (28 December 2026, build 1.1z24) - offside goal: normal celebration, longer end of the VAR cutscene, crowd reacts
+1.1.4 (28 December 2026, build 1.1z25) - offside goal: normal celebration, longer end of the VAR cutscene, crowd reacts
 - Offside goal, the first second (reported on Evoweb: "When an offside goal is given, there is an awkward
   first second where all the player start running to the halfway line, before the cutscene begins"):
   until 1.1.3 the mod wrote the free kick of the disallowed goal into the game's restart at the very
@@ -24,6 +24,13 @@ eFootball VAR Mod - Changelog
   close by itself before kick-off. The mod was still reading the phase list of the previous match's
   control object, already freed by the game. Now that read can no longer crash (it uses the same safe
   read as the player positions since 1.1j), and the object is forgotten at the end of each match.
+- Highlights after a disallowed goal (found in the tests): the mod remembered the clip of the disallowed
+  goal by its place in the highlights list. When the list is full (16 clips) the game reuses that
+  place for later clips, and the mod turned the goals put there into "Shot Taken" (in the test, four
+  real goals after a disallowed goal at 25') and showed NO GOAL on another clip. Now a place counts
+  only while its clip still has the minute of the disallowed goal; otherwise the mod looks for the
+  clip again by its minute. This bug was already in 1.1 - 1.1.3 (it shows only with many clips, for
+  example in longer matches).
 - Testing only (not written in the ini, add by hand): offside_kickoff_test = 1 (old behaviour: free
   kick from the moment of the goal), 2 (alternate, to compare), 3 (the test above on normal goals).
 - Checked in game by the author (28 December 2026, COM vs COM, Serie A, FL_2027.exe 27.1.1):
@@ -45,8 +52,14 @@ eFootball VAR Mod - Changelog
     now 25 seconds (it closes 3 seconds after play restarts);
   - the crash with a second match without restarting the game: found in the tests (crash dump) and
     fixed; after the fix a second match without restarting the game started normally.
-  Not yet seen in a match: the crowd reaction on a disallowed goal with the 25-second window, and a
-  free kick actually taken after a disallowed offside goal with 1.1.4 (the match ended first).
+  - second test (28 December 2026, Inter-Milan, 15-minute match): a real offside goal at 25' (Lautaro
+    Martinez): kick-off of a normal goal at the goal, free kick written when the replay started (18 s
+    after the goal), NO GOAL, the crowd reacted (two crowd sounds replaced: the home fans whistled,
+    the away fans cheered), goal disallowed 34 s after the goal (3-2 -> 2-2, "(Disallowed)" at half
+    time and full time, highlight with NO GOAL), the teams lined up at the offside spot and Milan took
+    the free kick 7.4 s after the goal was disallowed; play went on normally.
+  - the highlights fix above: checked with a test on the real clip list of that match (the old build
+    turned the later goals into "Shot Taken", the new one does not); not yet seen in game.
 - Only efootball_var.lua changed (and the documents): see INSTALL.md, "Updating".
 
 1.1.3 (28 December 2026, build 1.1z23) - right scorer after a penalty or a goal not seen, card shown once

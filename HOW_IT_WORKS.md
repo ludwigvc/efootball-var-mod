@@ -106,7 +106,7 @@ kick from the offside spot**.
 **Settings:** `offside_delay`, `offside_delay_margin_cm`, `protests_after_replay`.
 **Status:** confirmed in game. The words with the reason on this graphic (POSSIBLE OFFSIDE,
 VAR DECISION – OFFSIDE) are not yet confirmed in game (the tests showed CHECKING GOAL / NO GOAL).
-**Status of the 1.1.4 changes:** confirmed in game on a real offside goal (28 Dec 2026): kick-off of a normal goal at the moment of the goal, nobody going towards the halfway line in the first 3 seconds (the scoring team went to celebrate), full stand shot (about 2.7 s), free kick written when the replay started, NO GOAL, the teams lined up for the free kick from the offside spot (the match then ended: time was up, so the kick itself was not taken). The restart with that free kick was also checked on a normal goal with `offside_kickoff_test = 4`.
+**Status of the 1.1.4 changes:** confirmed in game on a real offside goal (28 Dec 2026): kick-off of a normal goal at the moment of the goal, nobody going towards the halfway line in the first 3 seconds (the scoring team went to celebrate), full stand shot (about 2.7 s), free kick written when the replay started, NO GOAL, the teams lined up for the free kick from the offside spot (the match then ended: time was up, so the kick itself was not taken). The restart with that free kick was also checked on a normal goal with `offside_kickoff_test = 4`. Second real offside goal (28 Dec 2026, Inter-Milan at 25'): the same, plus the crowd reaction to NO GOAL, and the free kick from the offside spot taken by the other team 7.4 s after the goal was disallowed.
 
 ### 4.2 Tight but regular goal → checked and confirmed
 **When:** a regular goal where the scorer was onside by at most `offside_check_cm` (40 cm) when the
@@ -367,7 +367,9 @@ Details: `SiderAddons\content\efootball_var\overlay\README_VAR_graphics.txt`.
 - The **STATISTICS** screen shows the scorers and, in red, the disallowed goals under the score
   (see [Known limits](#15-known-limits)).
 - In the **highlights**, the clip of a disallowed goal is shown as a shot, with the DECISION NO GOAL
-  graphic.
+  graphic. Since 1.1.4 this follows the clip by its minute, so the goals after it keep their
+  "Goal Scorer" caption also when the highlights list is full (before, in long matches, later goals
+  could become "Shot Taken").
 - **Restarts**: free kick from the offside spot, free kick after a foul, goal kick after a ghost goal,
   penalty, kick-off after a confirmed or awarded goal.
 - **Crowd** (1.1.4): when **NO GOAL** (or GOAL-LINE: NO GOAL) appears, the fans of the team that
@@ -375,8 +377,9 @@ Details: `SiderAddons\content\efootball_var\overlay\README_VAR_graphics.txt`.
   confirms a goal, the fans of the scoring team sing the goal again (if the game is already playing
   their goal chant, it is kept) and the other fans whistle. The mod can only replace crowd sounds that
   the game asks for: the reaction uses the next ones in the 25 seconds after the decision, until 3
-  seconds after play restarts (in the test the first came 1.1 seconds after DECISION: GOAL). If the
-  game asks for none, there is no reaction.
+  seconds after play restarts (in the tests the first came 1.1 seconds after DECISION: GOAL; on a
+  disallowed offside goal two crowd sounds were replaced, home and away). If the game asks for none,
+  there is no reaction.
 - **Scorer** (1.1.3): a penalty that goes in off the goalkeeper or a post counts for the taker, and a
   goal given after a "goal not seen" counts for the attacking player who last touched the ball before
   it crossed the line, instead of an own goal. The mod writes the scorer before the game records the
