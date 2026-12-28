@@ -1,7 +1,8 @@
 eFootball VAR Mod - Changelog
 =============================
 
-1.1.4 (28 December 2026, build 1.1z25) - offside goal: normal celebration, longer end of the VAR cutscene, crowd reacts
+1.1.4 (29 December 2026, build 1.1z29) - offside goal: normal celebration, longer end of the VAR cutscene, crowd reacts;
+  goal-line and offside-check fixes
 - Offside goal, the first second (reported on Evoweb: "When an offside goal is given, there is an awkward
   first second where all the player start running to the halfway line, before the cutscene begins"):
   until 1.1.3 the mod wrote the free kick of the disallowed goal into the game's restart at the very
@@ -31,9 +32,35 @@ eFootball VAR Mod - Changelog
   only while its clip still has the minute of the disallowed goal; otherwise the mod looks for the
   clip again by its minute. This bug was already in 1.1 - 1.1.3 (it shows only with many clips, for
   example in longer matches).
+- Crash during the VAR cutscene after some celebrations (found while recording the showcase video): the
+  game closed by itself in the VAR cutscene when the celebration before it was a scene the mod did not
+  know (scene 0003013C, 4 shots; same crash address as two crashes on 16 and 25 December). Now, when the
+  game's first celebration scene is unknown, the mod plays a known 1-shot celebration before the VAR
+  cutscene, and that scene is known now.
+- Goal line: GOAL-LINE: NO GOAL on a shot over the crossbar (seen by the author in the showcase video):
+  a shot that went over the bar, 2.6 m high, counted as a ball saved on the line, because the distance
+  to the goal was measured in 3D. Now only a ball inside the goal mouth (between the posts and under the
+  crossbar) can be a save on the line.
+- Goal line: the goal-line replay on goals clearly in the net (also seen in the showcase video): it came
+  from the test settings used to record the video (goal_line_missed_test = 1, goal_line_close_cm = 300);
+  with the normal settings goals in the net have the normal replay. To make it impossible anyway,
+  goal_line_close_cm now goes from 0 to 30 cm (before up to 500), and the replay of a goal not seen
+  uses goal_line_missed_cm also in test mode.
+- Offside goal not disallowed (found in the tests): a delayed offside flag followed by a shot in the net
+  within half a second. The mod's check for goals not seen held the goal decision (the ball was near the
+  line), the game refused the goal while the offside was pending and at the end of the action it gave
+  the offside free kick: no goal, no VAR. Now that check is off while an offside (or a handball) is
+  pending, so the goal is given and the VAR disallows it as usual. This may be why disallowed offside
+  goals were rare in COM vs COM matches.
+- Offside check on a regular goal: the replay froze before the pass (seen by the author in the showcase
+  video: the offside line appeared on the scorer before the pass was played). The mod took the moment of
+  the pass from the moment the passer got the ball, not from the moment he kicked it (0.6 seconds earlier
+  in that clip, while he was still running with the ball), and measured the onside margin at that
+  moment too. Now it finds the kick in the positions of the passer and the ball: the freeze, the line
+  and the margin are at the kick.
 - Testing only (not written in the ini, add by hand): offside_kickoff_test = 1 (old behaviour: free
   kick from the moment of the goal), 2 (alternate, to compare), 3 (the test above on normal goals).
-- Checked in game by the author (28 December 2026, COM vs COM, Serie A, FL_2027.exe 27.1.1):
+- Checked in game by the author (28-29 December 2026, COM vs COM, Serie A, FL_2027.exe 27.1.1):
   - a real offside goal (Inter-Milan, 90+5'): at the goal the restart was the kick-off of a normal goal;
     in the first 3 seconds no player went towards the halfway line (the scoring team moved 6 m
     towards the goal to celebrate, the defending team 2.8 m back towards its goal; average positions
@@ -60,7 +87,19 @@ eFootball VAR Mod - Changelog
     the free kick 7.4 s after the goal was disallowed; play went on normally.
   - the highlights fix above: checked with a test on the real clip list of that match (the old build
     turned the later goals into "Shot Taken", the new one does not); not yet seen in game.
-- Only efootball_var.lua changed (and the documents): see INSTALL.md, "Updating".
+  - third test (28 December 2026, Inter-Milan, 15-minute match, with offside flags delayed): a delayed
+    offside and a shot in the net: the goal was given, NO GOAL, goal disallowed 33.8 s after the goal
+    (1-0 -> 0-0), the crowd reacted, the free kick was taken 7.4 s later, "(Disallowed)" at half time.
+  - goal-line replays: 19 goals in two matches with goal_line_close_cm = 300 in the ini all had the
+    normal replay (the new 30 cm limit).
+  - offside check (29 December 2026, Inter-Milan, test setting offside_check_test = 1): the replay
+    froze with the passer's foot on the ball, and the ball left 0.1 s after the replay restarted (for
+    that goal the old way would have used a moment 11 seconds earlier and skipped the check).
+  - not yet seen in a match: the shot over the crossbar (checked with a test on the exact positions of
+    the shot in the video; high shots in the later matches showed no graphic), the celebration crash
+    fix (checked with a test on the scene lists; no crash in 8 matches after it).
+- efootball_var.lua changed, and in efootball_var.ini only two comments (goal_line_close_cm,
+  goal_line_save_cm; the values are the same, keep your ini): see INSTALL.md, "Updating".
 
 1.1.3 (28 December 2026, build 1.1z23) - right scorer after a penalty or a goal not seen, card shown once
 - Penalty registered as an own goal (reported on Evoweb: "after VAR and goal line gave me a goal on a

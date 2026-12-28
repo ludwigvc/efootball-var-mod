@@ -112,12 +112,14 @@ VAR DECISION – OFFSIDE) are not yet confirmed in game (the tests showed CHECKI
 **When:** a regular goal where the scorer was onside by at most `offside_check_cm` (40 cm) when the
 decisive pass was played.
 
-**What you see:** **POSSIBLE OFFSIDE** (VAR CHECK), the VAR room, the replay frozen on the pass with
-the line, then **GOAL** (VAR DECISION) about 1.5 s after the line, kick-off.
+**What you see:** **POSSIBLE OFFSIDE** (VAR CHECK), the VAR room, the replay frozen on the pass (the
+moment the passer kicks the ball) with the line, then **GOAL** (VAR DECISION) about 1.5 s after the line,
+kick-off. The onside margin is measured at that moment too.
 
 **Result:** the goal stands.
 **Settings:** `offside_check_cm` (0 = off).
-**Status:** confirmed in game.
+**Status:** confirmed in game. Freeze on the kick (1.1.4; before, the replay could freeze while the passer
+was still running with the ball): confirmed in game once (29 Dec 2026).
 
 ### 4.3 Attacking foul let go, then a goal
 **When:** the referee lets go a light attacking foul near the goal (`light_fouls_let_go`, 50 % of the
@@ -194,7 +196,8 @@ it crosses the line stays as the game records it.
 exact case not yet.
 
 ### 5.4 Close goal → goal-line technology replay
-**When:** a goal where the whole ball crossed the line by at most `goal_line_close_cm` (10 cm).
+**When:** a goal where the whole ball crossed the line by at most `goal_line_close_cm` (10 cm, at most
+30). Goals further in have the normal replay.
 
 **What you see:** in the goal replay, a freeze on the line and a clean **3D graphic** of the goal with
 the real match ball (path of the ball, view along the line, view from above), with
@@ -207,7 +210,7 @@ the real match ball (path of the ball, view along the line, view from above), wi
 Only in competitions **with** goal-line technology.
 
 **When:** a ball saved or cleared on the line that came within `goal_line_save_cm` (11 cm) of crossing
-it entirely.
+it entirely, inside the goal mouth (a ball over the crossbar or wide of the post is never a save).
 
 **What you see:** in the game's next replay of that chance (if the game shows one within 25 seconds),
 the freeze on the line and the goal-line graphic with **GOAL-LINE: NO GOAL**.
@@ -437,8 +440,8 @@ File: `SiderAddons\modules\efootball_var.ini`.
 | `goal_line_errors_cm` | 10 | Goal Line Test: the referee gives the goal when the ball is this many cm short of crossing entirely; the VAR checks it. 0 = the mod leaves Goal Line Test as it is (its own keys in the Sider overlay) |
 | `goal_line_review` | 1 | the VAR checks goals given before the whole ball crossed the line. 0 = off |
 | `goal_line_missed_cm` | 10 | a ball over the line by less than this many cm that comes back out is not seen by the referee, then given by the watch or the VAR. 0 = off |
-| `goal_line_close_cm` | 10 | goals over the line by at most this many cm get the goal-line technology replay. 0 = off |
-| `goal_line_save_cm` | 11 | saves within this many cm of a goal get GOAL-LINE: NO GOAL in the next replay (competitions with goal-line technology). 0 = off |
+| `goal_line_close_cm` | 10 | goals over the line by at most this many cm get the goal-line technology replay. 0 = off, max 30 |
+| `goal_line_save_cm` | 11 | saves within this many cm of a goal, inside the goal mouth, get GOAL-LINE: NO GOAL in the next replay (competitions with goal-line technology). 0 = off |
 | `goal_line_replay` | 1 | replay frozen on the goal line after a goal-line check |
 | `goal_line_graphic` | 1 | 1 = clean 3D graphic of the goal and the ball, 0 = the game's frozen replay from above |
 
@@ -502,7 +505,7 @@ These settings make a case happen at every chance, so that you can see it or rep
 | `offside_check_test` | 1 = every regular goal after a pass by a team-mate gets the offside check |
 | `goal_line_missed_test` | 1 = every goal is first not seen (300 cm): it comes from the watch or the VAR |
 | `goal_line_test` | 1 = the next goal is not given (the ball is in the net, the referee gives a goal kick or a corner); then back to 0 by itself |
-| `goal_line_save_cm` = 300 | every chance near the goal is treated as a save on the line |
+| `goal_line_save_cm` = 300 | every chance near the goal, inside the goal mouth, is treated as a save on the line |
 | `penalty_confirm_test` | not written in the file, add it by hand: 1 = every foul becomes a penalty that the referee confirms at the monitor (COM vs COM matches) |
 | `scorer_fix_test` | not written in the file, add it by hand: 1 = every goal is given to the team-mate who touched the ball before the scorer (to see that the scorer written by the mod reaches the banner, Match Events and statistics) |
 | `var_scenes_test_off` | not written in the file, add it by hand: 1 = card and penalty reviews behave as if the VAR scenes were missing (graphics only, the game's scene once) |
