@@ -1,6 +1,54 @@
 eFootball VAR Mod - Changelog
 =============================
 
+1.1.4 (28 December 2026, build 1.1z24) - offside goal: normal celebration, longer end of the VAR cutscene, crowd reacts
+- Offside goal, the first second (reported on Evoweb: "When an offside goal is given, there is an awkward
+  first second where all the player start running to the halfway line, before the cutscene begins"):
+  until 1.1.3 the mod wrote the free kick of the disallowed goal into the game's restart at the very
+  moment of the goal, so the players lined up for a free kick (towards the halfway line) instead of
+  celebrating. Now, at the goal, the restart is the kick-off of a normal goal; the free kick from the
+  offside spot is written when the VAR replay starts (no player on screen; the teams line up later,
+  after the replay and the protests). A test on normal goals showed that the game decides how the
+  players move in that first second at the moment of the goal (changing the restart one frame later
+  changes nothing), so it has to be right at that moment. Same for a goal after an attacking foul.
+- The VAR cutscene ended abruptly ("Then it feels like it ends quite abruptly"): its last shot, the
+  stand, lasted 1 second and then cut to the replay. Now it runs its full length (about 3 seconds).
+- The crowd reacts to the VAR decision on a goal (suggested on Evoweb): when NO GOAL (or GOAL-LINE:
+  NO GOAL) appears, the fans of the team that scored whistle and the fans of the other team cheer; the
+  chants for the scorer stop. When the VAR confirms a goal, the fans of the scoring team sing the goal
+  again (if the game is already playing their goal chant, it is kept) and the other fans whistle. The
+  mod can only replace crowd sounds that the game asks for: the reaction uses the next crowd sounds in
+  the 25 seconds after the decision, until 3 seconds after play restarts (in the test the first came
+  1.1 seconds after the graphic); if the game asks for none, there is no reaction.
+- Crash found during the tests: playing a second match without restarting the game, the game could
+  close by itself before kick-off. The mod was still reading the phase list of the previous match's
+  control object, already freed by the game. Now that read can no longer crash (it uses the same safe
+  read as the player positions since 1.1j), and the object is forgotten at the end of each match.
+- Testing only (not written in the ini, add by hand): offside_kickoff_test = 1 (old behaviour: free
+  kick from the moment of the goal), 2 (alternate, to compare), 3 (the test above on normal goals).
+- Checked in game by the author (28 December 2026, COM vs COM, Serie A, FL_2027.exe 27.1.1):
+  - a real offside goal (Inter-Milan, 90+5'): at the goal the restart was the kick-off of a normal goal;
+    in the first 3 seconds no player went towards the halfway line (the scoring team moved 6 m
+    towards the goal to celebrate, the defending team 2.8 m back towards its goal; average positions
+    in the log); VAR cutscene with the full stand shot (about 2.7 s), the free kick written when the
+    replay started, replay frozen on the pass with the line, protests, NO GOAL, goal disallowed
+    (score, "(Disallowed)" in the scorers banner, highlight with NO GOAL), the teams lined up for the
+    free kick from the offside spot and the taker went to the ball (the referee then ended the match:
+    time was up);
+  - the free kick written before the replay, on a normal goal (offside_kickoff_test = 4): the teams
+    lined up for that free kick and play restarted with it;
+  - why the restart has to be right at the goal: with offside_kickoff_test = 3, a free kick written one
+    frame after the goal changed nothing in the first 3 seconds (6 normal goals);
+  - the crowd: at DECISION: GOAL the game's next crowd sound was replaced 1.1 s after the graphic, and
+    in another check the scoring team's own goal chant was kept. On the disallowed goal the game asked
+    for no crowd sound in the first 12 seconds (protests) and asked for one at 12.2 s: the window is
+    now 25 seconds (it closes 3 seconds after play restarts);
+  - the crash with a second match without restarting the game: found in the tests (crash dump) and
+    fixed; after the fix a second match without restarting the game started normally.
+  Not yet seen in a match: the crowd reaction on a disallowed goal with the 25-second window, and a
+  free kick actually taken after a disallowed offside goal with 1.1.4 (the match ended first).
+- Only efootball_var.lua changed (and the documents): see INSTALL.md, "Updating".
+
 1.1.3 (28 December 2026, build 1.1z23) - right scorer after a penalty or a goal not seen, card shown once
 - Penalty registered as an own goal (reported on Evoweb: "after VAR and goal line gave me a goal on a
   close penalty kick, it was registered as own goal rather than the scorer Mbappe"): the game takes the
