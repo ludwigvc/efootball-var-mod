@@ -104,7 +104,7 @@ anti-aliasing effect (FXAA, SMAA...), keep **VarOverlay after it** in the effect
 1. ReShade overlay > tab **Add-ons**: **VAR Overlay** is in the list and enabled.
 2. **General Settings** before a match: the **VAR+GLT** row is there (On).
 3. `SiderAddons\content\efootball_var\efootball_var.log`: the first lines say
-   `eFootball VAR Mod v1.1.4 (build 1.1z29)` and which optional mods were found.
+   `eFootball VAR Mod v1.1.4 (build 1.1z30)` and which optional mods were found.
 4. **Goal Line Test**: if the mod's page in the Sider overlay starts with
    `!! Goal Line Test is NOT loaded`, the `lua.module = "goal_line_test.lua"` line is missing or comes
    after `efootball_var.lua`. Without it the VAR works, but the referee never makes goal-line errors
