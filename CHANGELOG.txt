@@ -1,7 +1,7 @@
 eFootball VAR Mod - Changelog
 =============================
 
-1.1.4 (29 December 2026, build 1.1z29) - offside goal: normal celebration, longer end of the VAR cutscene, crowd reacts;
+1.1.4 (29 December 2026, build 1.1z30) - offside goal: normal celebration, longer end of the VAR cutscene, crowd reacts;
   goal-line and offside-check fixes
 - Offside goal, the first second (reported on Evoweb: "When an offside goal is given, there is an awkward
   first second where all the player start running to the halfway line, before the cutscene begins"):
@@ -58,6 +58,9 @@ eFootball VAR Mod - Changelog
   in that clip, while he was still running with the ball), and measured the onside margin at that
   moment too. Now it finds the kick in the positions of the passer and the ball: the freeze, the line
   and the margin are at the kick.
+- Offside check skipped after a disallowed offside goal (found in the tests): when a held offside ended
+  with the flag, the mod kept its "offside pending" state, and every later regular goal in the same
+  match skipped the offside check. Now only an offside that is still being held skips the check.
 - Testing only (not written in the ini, add by hand): offside_kickoff_test = 1 (old behaviour: free
   kick from the moment of the goal), 2 (alternate, to compare), 3 (the test above on normal goals).
 - Checked in game by the author (28-29 December 2026, COM vs COM, Serie A, FL_2027.exe 27.1.1):
@@ -95,6 +98,10 @@ eFootball VAR Mod - Changelog
   - offside check (29 December 2026, Inter-Milan, test setting offside_check_test = 1): the replay
     froze with the passer's foot on the ball, and the ball left 0.1 s after the replay restarted (for
     that goal the old way would have used a moment 11 seconds earlier and skipped the check).
+  - tight offside (29 December 2026, Inter-Milan, 5-minute matches): a real offside goal at 77' (Lautaro
+    Martinez, 94 cm offside at Thuram's pass): VAR room, replay frozen on the pass with the line, NO GOAL,
+    goal disallowed 32 s after the goal (4-0 -> 3-0), free kick taken. The skipped-check bug above was
+    found in these matches and is fixed; the fix is checked with a test (not yet seen again in game).
   - not yet seen in a match: the shot over the crossbar (checked with a test on the exact positions of
     the shot in the video; high shots in the later matches showed no graphic), the celebration crash
     fix (checked with a test on the scene lists; no crash in 8 matches after it).
